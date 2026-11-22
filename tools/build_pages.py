@@ -8,7 +8,7 @@ import pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = "https://guilherme-benfica.github.io/links/"
-VERSION = "13"  # aumente quando mudar style.css ou as imagens (evita cache antigo)
+VERSION = "14"  # aumente quando mudar style.css ou as imagens (evita cache antigo)
 
 PROFILE = {
     "name": "Guilherme Benfica",
@@ -19,7 +19,7 @@ PROFILE = {
 
 # Imagem de compartilhamento: a página principal usa a versão bilíngue (aparece no LinkedIn para todo mundo)
 # O nome muda (v2, v3...) quando a imagem muda, porque LinkedIn e WhatsApp guardam a imagem antiga em cache
-OG_IMAGE = {"pt": "og-bilingue-v2.jpg", "en": "og-en-v2.jpg"}
+OG_IMAGE = {"pt": "og-bilingue-v3.jpg", "en": "og-en-v3.jpg"}
 
 # Ordem = jornada sugerida (do primeiro passo até Professional)
 # "q" = questões por simulado (são 5 simulados por curso).
@@ -32,7 +32,7 @@ COURSES = [
         "tag": {"pt": "Ideal para começar", "en": "Best place to start"},
         "desc": {"pt": "Sua primeira certificação AWS: conceitos de nuvem, segurança, serviços principais, preços e suporte.",
                  "en": "Your first AWS certification: cloud concepts, security, core services, pricing, and support."},
-        "coupon": {"pt": "AWSGRATIS2026", "en": "AWSFREE2026"},  # cupom gratuito (deixe "" para tirar)
+        "coupon": {"pt": "AWSNOVFREE", "en": "AWSNOVFREE"},  # cupom gratuito (deixe "" para tirar)
         "url": {"pt": "https://www.udemy.com/course/simulados-aws-cloud-practitioner-clf-c02-atualizado/?referralCode=EC24E96FDD556E35A0CD",
                 "en": "https://www.udemy.com/course/aws-cloud-practitioner-practice-exams-clf-c02-updated/?referralCode=2849BD6DE0A1EBC83FCE"},
     },
@@ -42,7 +42,7 @@ COURSES = [
         "tag": {"pt": "Não exige programação", "en": "No coding required"},
         "desc": {"pt": "Fundamentos de IA e ML, IA generativa, agentes, Amazon Bedrock e IA responsável.",
                  "en": "AI and ML fundamentals, generative AI, agents, Amazon Bedrock, and responsible AI."},
-        "coupon": {"pt": "AWSFREE", "en": "AWSFREE2026"},  # cupom gratuito (deixe "" para tirar)
+        "coupon": {"pt": "AWSNOVFREE", "en": "AWSNOVFREE"},  # cupom gratuito (deixe "" para tirar)
         "url": {"pt": "https://www.udemy.com/course/simulados-aws-ai-practitioner-aif-c01-atualizado/?referralCode=81BEE17F71273E8EC291",
                 "en": "https://www.udemy.com/course/aws-ai-practitioner-practice-exams-aif-c01/?referralCode=43233F7D54E7BBA1B47E"},
     },
@@ -52,7 +52,7 @@ COURSES = [
         "tag": {"pt": "Para liderança e negócios", "en": "For business and leadership"},
         "desc": {"pt": "Estratégia de IA, valor para o negócio, governança e liderança de iniciativas de IA.",
                  "en": "AI strategy, business value, governance, and leading AI initiatives."},
-        "coupon": {"pt": "AWSFREE", "en": "AWSFREE"},  # cupom gratuito (deixe "" para tirar)
+        "coupon": {"pt": "AWSNOVFREE", "en": "AWSNOVFREE"},  # cupom gratuito (deixe "" para tirar)
         "url": {"pt": "https://www.udemy.com/course/simulados-aws-ai-business-strategist-aib-c01/?referralCode=FE9480FFEC3ACC4BABCC",
                 "en": "https://www.udemy.com/course/aws-ai-business-strategist-practice-exams-aib-c01/?referralCode=9FB0C7D2A84E522D44F3"},
     },
@@ -65,6 +65,15 @@ COURSES = [
         "coupon": {"pt": "AWSNOVFREE", "en": "AWSNOVFREE"},  # cupom gratuito (deixe "" para tirar)
         "url": {"pt": "https://www.udemy.com/course/simulados-aws-solutions-architect-associate-saa-c03/",
                 "en": "https://www.udemy.com/course/aws-solutions-architect-associate-practice-exams-saa-c03/"},
+    },
+    {
+        "id": "dva", "q": 65, "code": "DVA-C03", "name": "Developer", "full": "AWS Certified Developer - Associate",
+        "level": {"pt": "Associate", "en": "Associate"},
+        "tag": {"pt": "Atualizado para o DVA-C03", "en": "Updated for DVA-C03"},
+        "desc": {"pt": "Lambda, APIs, DynamoDB, CI/CD, segurança e IA para escrever e testar código na AWS.",
+                 "en": "Lambda, APIs, DynamoDB, CI/CD, security, and AI to write and test code on AWS."},
+        "coupon": {"en": "AWSNOVFREE"},  # só em inglês por enquanto
+        "url": {"en": "https://www.udemy.com/course/aws-developer-associate-dva-c03-practice-exam/"},
     },
     {
         "id": "soa", "q": 65, "code": "SOA-C03", "name": "CloudOps Engineer", "full": "AWS Certified CloudOps Engineer - Associate",
@@ -90,7 +99,7 @@ COURSES = [
         "tag": {"pt": "Atualizado para o MLA-C02", "en": "Updated for MLA-C02"},
         "desc": {"pt": "Preparação de dados, modelos, implantação, MLOps e IA generativa com SageMaker AI e Amazon Bedrock.",
                  "en": "Data preparation, models, deployment, MLOps, and generative AI with SageMaker AI and Amazon Bedrock."},
-        "coupon": {"pt": "AWSFREE", "en": "AWSFREE"},  # cupom gratuito (deixe "" para tirar)
+        "coupon": {"pt": "AWSNOVFREE", "en": "AWSNOVFREE"},  # cupom gratuito (deixe "" para tirar)
         "url": {"pt": "https://www.udemy.com/course/simulados-aws-machine-learning-engineer-mla-c02/?referralCode=425ACC388C26A359F7CD",
                 "en": "https://www.udemy.com/course/aws-machine-learning-engineer-practice-exams-mla-c02/?referralCode=CFB4C2B61A3481D5FB71"},
     },
@@ -103,13 +112,41 @@ COURSES = [
         "coupon": {"en": "AWSNOVFREE"},  # só em inglês por enquanto
         "url": {"en": "https://www.udemy.com/course/aws-generative-ai-developer-pro-aip-c01-practice-exams/"},
     },
+    {
+        "id": "sap", "q": 75, "code": "SAP-C03", "name": "Solutions Architect Professional", "full": "AWS Certified Solutions Architect - Professional",
+        "level": {"pt": "Professional", "en": "Professional"},
+        "tag": {"pt": "Atualizado para o SAP-C03", "en": "Updated for SAP-C03"},
+        "desc": {"pt": "Arquitetura em várias contas e regiões, IA generativa, segurança, custo, resiliência e migração.",
+                 "en": "Multi-account and multi-Region architecture, generative AI, security, cost, resilience, and migration."},
+        "coupon": {"en": "AWSNOVFREE"},  # só em inglês por enquanto
+        "url": {"en": "https://www.udemy.com/course/aws-solutions-architect-professional-sap-c03-practice-exam/"},
+    },
+    {
+        "id": "dop", "q": 75, "code": "DOP-C02", "name": "DevOps Engineer", "full": "AWS Certified DevOps Engineer - Professional",
+        "level": {"pt": "Professional", "en": "Professional"},
+        "tag": {"pt": "CI/CD e automação", "en": "CI/CD and automation"},
+        "desc": {"pt": "CI/CD, infraestrutura como código, monitoramento, resposta a incidentes e resiliência na AWS.",
+                 "en": "CI/CD, infrastructure as code, monitoring, incident response, and resilience on AWS."},
+        "coupon": {"en": "AWSNOVFREE"},  # só em inglês por enquanto
+        "url": {"en": "https://www.udemy.com/course/aws-devops-engineer-professional-dop-c02-exams/"},
+    },
+    {
+        "id": "scs", "q": 65, "code": "SCS-C03", "name": "Security Specialty", "full": "AWS Certified Security - Specialty",
+        "level": {"pt": "Specialty", "en": "Specialty"},
+        "tag": {"pt": "Segurança na AWS", "en": "Security on AWS"},
+        "desc": {"pt": "IAM, KMS, proteção de dados, segurança de infraestrutura, detecção e resposta a incidentes.",
+                 "en": "IAM, KMS, data protection, infrastructure security, detection, and incident response."},
+        "coupon": {"pt": "AWSNOVFREE", "en": "AWSNOVFREE"},
+        "url": {"pt": "https://www.udemy.com/course/simulados-aws-certified-security-specialty-scs-c03/",
+                "en": "https://www.udemy.com/course/aws-certified-security-specialty-scs-c03-exams/"},
+    },
 ]
 
 TEXT = {
     "pt": {
         "html_lang": "pt-BR", "og_locale": "pt_BR", "path": "", "prefix": "",
-        "title": "Simulados AWS | SAA-C03, SOA-C03, DEA-C01, AIP-C01 e mais",
-        "description": "Simulados AWS com todas as respostas comentadas para CLF-C02, AIF-C01, AIB-C01, SAA-C03, SOA-C03, DEA-C01, MLA-C02 e AIP-C01. 5 provas por curso, feitas por um AWS Golden Jacket.",
+        "title": "Simulados AWS | SAP-C03, DVA-C03, SAA-C03, SCS-C03 e mais",
+        "description": "Simulados AWS com todas as respostas comentadas para 12 certificações: CLF-C02, AIF-C01, AIB-C01, SAA-C03, DVA-C03, SOA-C03, DEA-C01, MLA-C02, SAP-C03, DOP-C02, AIP-C01 e SCS-C03. 5 provas por curso, feitas por um AWS Golden Jacket.",
         "skip": "Pular para os simulados",
         "lang_label": "Idioma", "lang_pt": "Português", "lang_en": "English",
         "eyebrow": "AWS Golden Jacket · todas as certificações AWS ativas",
@@ -144,9 +181,9 @@ TEXT = {
         "and": " e ",
         "faq": [
             ("Os simulados são em português?", "{lang_answer}"),
-            ("Qual simulado devo fazer primeiro?", "Comece pelo seu objetivo: nuvem em geral (CLF-C02), IA sem programação (AIF-C01 e AIB-C01), arquitetura (SAA-C03), operações (SOA-C03), dados (DEA-C01), machine learning (MLA-C02) ou IA generativa para desenvolvedores (AIP-C01). Quem está começando na AWS pode partir do CLF-C02."),
+            ("Qual simulado devo fazer primeiro?", "Comece pelo seu objetivo: nuvem em geral (CLF-C02), IA sem programação (AIF-C01 e AIB-C01), arquitetura (SAA-C03 e depois SAP-C03), desenvolvimento (DVA-C03), operações (SOA-C03), DevOps (DOP-C02), dados (DEA-C01), machine learning (MLA-C02), IA generativa para desenvolvedores (AIP-C01) ou segurança (SCS-C03). Quem está começando na AWS pode partir do CLF-C02."),
             ("As questões são as mesmas da prova real?", "Não. São questões originais, escritas a partir do guia oficial de cada exame para treinar o mesmo tipo de raciocínio que a prova cobra."),
-            ("Preciso saber programar?", "Para o CLF-C02, o AIF-C01 e o AIB-C01, não. Os demais são de nível Associate ou Professional e esperam experiência prática com a AWS. O DEA-C01 pede familiaridade com pipelines de dados, e o MLA-C02 e o AIP-C01, com machine learning e desenvolvimento de IA."),
+            ("Preciso saber programar?", "Para o CLF-C02, o AIF-C01 e o AIB-C01, não. Os demais são de nível Associate, Professional ou Specialty e esperam experiência prática com a AWS. O DVA-C03 e o DOP-C02 pedem familiaridade com desenvolvimento e automação, o DEA-C01 com pipelines de dados, e o MLA-C02 e o AIP-C01 com machine learning e desenvolvimento de IA."),
             ("O link do card já aplica o cupom?", "Sim. O link de cada card já leva o cupom promocional. Cupons da Udemy têm prazo e limite de usos: se o preço aparecer cheio, o cupom já expirou."),
             ("Por quanto tempo tenho acesso?", "Na Udemy, o acesso ao curso é vitalício e inclui as atualizações dos simulados."),
         ],
@@ -160,8 +197,8 @@ TEXT = {
     },
     "en": {
         "html_lang": "en", "og_locale": "en_US", "path": "en/", "prefix": "../",
-        "title": "AWS Practice Exams | SAA-C03, SOA-C03, DEA-C01, AIP-C01 and more",
-        "description": "AWS practice exams with every answer explained for CLF-C02, AIF-C01, AIB-C01, SAA-C03, SOA-C03, DEA-C01, MLA-C02, and AIP-C01. 5 full exams per course, by an AWS Golden Jacket.",
+        "title": "AWS Practice Exams | SAP-C03, DVA-C03, SAA-C03, SCS-C03 and more",
+        "description": "AWS practice exams with every answer explained for 12 certifications: CLF-C02, AIF-C01, AIB-C01, SAA-C03, DVA-C03, SOA-C03, DEA-C01, MLA-C02, SAP-C03, DOP-C02, AIP-C01, and SCS-C03. 5 full exams per course, by an AWS Golden Jacket.",
         "skip": "Skip to the practice exams",
         "lang_label": "Language", "lang_pt": "Português", "lang_en": "English",
         "eyebrow": "AWS Golden Jacket · every active AWS certification",
@@ -196,9 +233,9 @@ TEXT = {
         "and": ", and ",
         "faq": [
             ("Are the practice exams available in Portuguese?", "{lang_answer}"),
-            ("Which practice exam should I take first?", "Start from your goal: general cloud (CLF-C02), AI without coding (AIF-C01 and AIB-C01), architecture (SAA-C03), operations (SOA-C03), data (DEA-C01), machine learning (MLA-C02), or generative AI for developers (AIP-C01). If you are new to AWS, CLF-C02 is a good first step."),
+            ("Which practice exam should I take first?", "Start from your goal: general cloud (CLF-C02), AI without coding (AIF-C01 and AIB-C01), architecture (SAA-C03, then SAP-C03), development (DVA-C03), operations (SOA-C03), DevOps (DOP-C02), data (DEA-C01), machine learning (MLA-C02), generative AI for developers (AIP-C01), or security (SCS-C03). If you are new to AWS, CLF-C02 is a good first step."),
             ("Are these the real exam questions?", "No. They are original questions written from each official exam guide, to train the same kind of reasoning the exam tests."),
-            ("Do I need to know how to code?", "Not for CLF-C02, AIF-C01, or AIB-C01. The others are Associate or Professional level and expect hands-on AWS experience. DEA-C01 expects familiarity with data pipelines, and MLA-C02 and AIP-C01 expect familiarity with machine learning and AI development."),
+            ("Do I need to know how to code?", "Not for CLF-C02, AIF-C01, or AIB-C01. The others are Associate, Professional, or Specialty level and expect hands-on AWS experience. DVA-C03 and DOP-C02 expect familiarity with development and automation, DEA-C01 with data pipelines, and MLA-C02 and AIP-C01 with machine learning and AI development."),
             ("Does the card link already apply the coupon?", "Yes. Each card link already carries the promotional coupon. Udemy coupons have an expiry date and a limited number of uses: if the full price shows up, the coupon has expired."),
             ("How long do I have access?", "On Udemy, course access is lifetime and includes updates to the practice exams."),
         ],

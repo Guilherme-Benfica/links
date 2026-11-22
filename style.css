@@ -270,9 +270,9 @@ footer { padding-top: 48px; padding-bottom: 40px; color: var(--faint); font-size
   .hero h1 { grid-area: h1; max-width: 17ch; }
   .lede { grid-area: lede; }
   .cta { grid-area: cta; }
-  .stats { grid-area: stats; }
-  .badges { grid-area: badges; align-self: center; justify-self: center; margin-top: 40px; }
-  .badges img { width: 84px; }
+  .stats { grid-area: stats; align-self: center; }
+  .badges { grid-area: badges; align-self: center; justify-self: center; margin-top: 40px; grid-template-columns: repeat(6, auto); gap: 12px 10px; }
+  .badges img { width: 60px; }
 }
 
 /* ---------- entrada animada ---------- */
@@ -295,3 +295,4 @@ footer { padding-top: 48px; padding-bottom: 40px; color: var(--faint); font-size
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; }
 }
+.lv-specialty { --acc: #9a7bff; }
