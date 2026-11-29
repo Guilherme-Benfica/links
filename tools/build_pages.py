@@ -8,14 +8,18 @@ import pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = "https://guilherme-benfica.github.io/links/"
-VERSION = "14"  # aumente quando mudar style.css ou as imagens (evita cache antigo)
+VERSION = "15"  # aumente quando mudar style.css ou as imagens (evita cache antigo)
 
 PROFILE = {
     "name": "Guilherme Benfica",
     "linkedin": "https://www.linkedin.com/in/guilherme-benfica/",
     "credly": "https://www.credly.com/users/guilherme-benfica/badges#credly",
     "builder": "https://builder.aws.com/community/@guilhermebenfica?tab=articles",
+    "podcast": "https://open.spotify.com/show/0LcqbpbcZJSH9lY97S4NF5",
 }
+
+# Podcast gratuito no Spotify (episódios em português)
+PODCAST_EPS = ["EC2", "S3", "Lambda", "RDS", "IAM", "VPC", "DynamoDB", "CloudWatch", "Elastic Load Balancing", "Auto Scaling"]
 
 # Imagem de compartilhamento: a página principal usa a versão bilíngue (aparece no LinkedIn para todo mundo)
 # O nome muda (v2, v3...) quando a imagem muda, porque LinkedIn e WhatsApp guardam a imagem antiga em cache
@@ -32,7 +36,7 @@ COURSES = [
         "tag": {"pt": "Ideal para começar", "en": "Best place to start"},
         "desc": {"pt": "Sua primeira certificação AWS: conceitos de nuvem, segurança, serviços principais, preços e suporte.",
                  "en": "Your first AWS certification: cloud concepts, security, core services, pricing, and support."},
-        "coupon": {"pt": "AWSNOVFREE", "en": "AWSNOVFREE"},  # cupom gratuito (deixe "" para tirar)
+        "coupon": {"en": "AWSNOVFREE"},  # PT esgotou em 29/11/2026
         "url": {"pt": "https://www.udemy.com/course/simulados-aws-cloud-practitioner-clf-c02-atualizado/?referralCode=EC24E96FDD556E35A0CD",
                 "en": "https://www.udemy.com/course/aws-cloud-practitioner-practice-exams-clf-c02-updated/?referralCode=2849BD6DE0A1EBC83FCE"},
     },
@@ -42,7 +46,7 @@ COURSES = [
         "tag": {"pt": "Não exige programação", "en": "No coding required"},
         "desc": {"pt": "Fundamentos de IA e ML, IA generativa, agentes, Amazon Bedrock e IA responsável.",
                  "en": "AI and ML fundamentals, generative AI, agents, Amazon Bedrock, and responsible AI."},
-        "coupon": {"pt": "AWSNOVFREE", "en": "AWSNOVFREE"},  # cupom gratuito (deixe "" para tirar)
+        "coupon": {"en": "AWSNOVFREE"},  # PT esgotou em 29/11/2026
         "url": {"pt": "https://www.udemy.com/course/simulados-aws-ai-practitioner-aif-c01-atualizado/?referralCode=81BEE17F71273E8EC291",
                 "en": "https://www.udemy.com/course/aws-ai-practitioner-practice-exams-aif-c01/?referralCode=43233F7D54E7BBA1B47E"},
     },
@@ -52,7 +56,7 @@ COURSES = [
         "tag": {"pt": "Para liderança e negócios", "en": "For business and leadership"},
         "desc": {"pt": "Estratégia de IA, valor para o negócio, governança e liderança de iniciativas de IA.",
                  "en": "AI strategy, business value, governance, and leading AI initiatives."},
-        "coupon": {"pt": "AWSNOVFREE", "en": "AWSNOVFREE"},  # cupom gratuito (deixe "" para tirar)
+        "coupon": {"en": "AWSNOVFREE"},  # PT esgotou em 29/11/2026
         "url": {"pt": "https://www.udemy.com/course/simulados-aws-ai-business-strategist-aib-c01/?referralCode=FE9480FFEC3ACC4BABCC",
                 "en": "https://www.udemy.com/course/aws-ai-business-strategist-practice-exams-aib-c01/?referralCode=9FB0C7D2A84E522D44F3"},
     },
@@ -62,7 +66,7 @@ COURSES = [
         "tag": {"pt": "Atualizado para o SAA-C03", "en": "Updated for SAA-C03"},
         "desc": {"pt": "Arquiteturas seguras, resilientes, de alto desempenho e com custo otimizado na AWS.",
                  "en": "Secure, resilient, high-performing, and cost-optimized architectures on AWS."},
-        "coupon": {"pt": "AWSNOVFREE", "en": "AWSNOVFREE"},  # cupom gratuito (deixe "" para tirar)
+        "coupon": {"en": "AWSNOVFREE"},  # PT esgotou em 29/11/2026
         "url": {"pt": "https://www.udemy.com/course/simulados-aws-solutions-architect-associate-saa-c03/",
                 "en": "https://www.udemy.com/course/aws-solutions-architect-associate-practice-exams-saa-c03/"},
     },
@@ -72,7 +76,7 @@ COURSES = [
         "tag": {"pt": "Atualizado para o DVA-C03", "en": "Updated for DVA-C03"},
         "desc": {"pt": "Lambda, APIs, DynamoDB, CI/CD, segurança e IA para escrever e testar código na AWS.",
                  "en": "Lambda, APIs, DynamoDB, CI/CD, security, and AI to write and test code on AWS."},
-        "coupon": {"en": "AWSNOVFREE"},  # só em inglês por enquanto
+        "coupon": {},  # cupom esgotou em 29/11/2026
         "url": {"en": "https://www.udemy.com/course/aws-developer-associate-dva-c03-practice-exam/"},
     },
     {
@@ -118,7 +122,7 @@ COURSES = [
         "tag": {"pt": "Atualizado para o SAP-C03", "en": "Updated for SAP-C03"},
         "desc": {"pt": "Arquitetura em várias contas e regiões, IA generativa, segurança, custo, resiliência e migração.",
                  "en": "Multi-account and multi-Region architecture, generative AI, security, cost, resilience, and migration."},
-        "coupon": {"en": "AWSNOVFREE"},  # só em inglês por enquanto
+        "coupon": {},  # cupom esgotou em 29/11/2026
         "url": {"en": "https://www.udemy.com/course/aws-solutions-architect-professional-sap-c03-practice-exam/"},
     },
     {
@@ -136,7 +140,7 @@ COURSES = [
         "tag": {"pt": "Segurança na AWS", "en": "Security on AWS"},
         "desc": {"pt": "IAM, KMS, proteção de dados, segurança de infraestrutura, detecção e resposta a incidentes.",
                  "en": "IAM, KMS, data protection, infrastructure security, detection, and incident response."},
-        "coupon": {"pt": "AWSNOVFREE", "en": "AWSNOVFREE"},
+        "coupon": {"en": "AWSNOVFREE"},  # PT esgotou em 29/11/2026
         "url": {"pt": "https://www.udemy.com/course/simulados-aws-certified-security-specialty-scs-c03/",
                 "en": "https://www.udemy.com/course/aws-certified-security-specialty-scs-c03-exams/"},
     },
@@ -170,11 +174,17 @@ TEXT = {
             ("No ritmo da prova", "Simulados cronometrados, com o número de questões do exame."),
             ("Guiado pelo exame oficial", "Domínios e pesos do guia oficial de cada certificação."),
         ],
+        "pod_kicker": "Podcast grátis no Spotify",
+        "pod_p": "Um serviço da AWS por episódio, em cerca de 5 minutos: o que é, como funciona, quando usar, quando não usar e o erro mais comum. Para estudar no trânsito, na academia ou antes da prova.",
+        "pod_eps": "Temporada 1",
+        "pod_btn": "Ouvir no Spotify",
+        "pod_note": "Em português. A narração usa a minha voz gerada por IA.",
+        "pod_alt": "Capa do podcast AWS em 5 Minutos",
         "author_kicker": "Quem escreveu",
         "author_h2": "Feito por quem passou por todas",
         "author_p": "Sou Guilherme Benfica, AWS Golden Jacket: tenho todas as certificações AWS ativas. Cada uma exigiu meses de preparação, e foi assim que aprendi o que realmente decide a prova: interpretar o cenário, e não decorar respostas. Esses simulados reúnem essa experiência.",
-        "author_links": [("linkedin", "Conectar no LinkedIn"), ("builder", "Ler meus artigos sobre AWS"), ("credly", "Ver minhas certificações no Credly")],
-        "footer_links": [("linkedin", "LinkedIn"), ("builder", "Artigos AWS"), ("credly", "Credly")],
+        "author_links": [("linkedin", "Conectar no LinkedIn"), ("builder", "Ler meus artigos sobre AWS"), ("podcast", "Ouvir o podcast no Spotify"), ("credly", "Ver minhas certificações no Credly")],
+        "footer_links": [("linkedin", "LinkedIn"), ("builder", "Artigos AWS"), ("podcast", "Podcast"), ("credly", "Credly")],
         "faq_h2": "Perguntas frequentes",
         "lang_all": "Sim. Todos os cursos têm uma versão em português e outra em inglês, com as mesmas questões e explicações. É só escolher PT ou EN no card.",
         "lang_some": "Depende do curso. {both} têm uma versão em português e outra em inglês, com as mesmas questões e explicações: é só escolher PT ou EN no card. {only} estão disponíveis em inglês.",
@@ -222,11 +232,17 @@ TEXT = {
             ("At the real exam's pace", "Timed exams with the same number of questions as the real test."),
             ("Built on the official exam", "Domains and weights from each certification's official guide."),
         ],
+        "pod_kicker": "Free podcast on Spotify",
+        "pod_p": "One AWS service per episode, in about 5 minutes: what it is, how it works, when to use it, when not to, and the most common mistake. Study on your commute, at the gym, or right before the exam.",
+        "pod_eps": "Season 1",
+        "pod_btn": "Listen on Spotify",
+        "pod_note": "In Portuguese. The narration uses my AI-generated voice.",
+        "pod_alt": "Cover of the AWS em 5 Minutos podcast",
         "author_kicker": "Who wrote them",
         "author_h2": "Built by someone who passed them all",
         "author_p": "I'm Guilherme Benfica, an AWS Golden Jacket: I hold every active AWS certification. Each one took months of preparation, and that taught me what really decides the exam: reading the scenario, not memorizing answers. These practice exams bring that experience together.",
-        "author_links": [("linkedin", "Connect on LinkedIn"), ("builder", "Read my AWS articles"), ("credly", "See my certifications on Credly")],
-        "footer_links": [("linkedin", "LinkedIn"), ("builder", "AWS articles"), ("credly", "Credly")],
+        "author_links": [("linkedin", "Connect on LinkedIn"), ("builder", "Read my AWS articles"), ("podcast", "Listen to the podcast on Spotify"), ("credly", "See my certifications on Credly")],
+        "footer_links": [("linkedin", "LinkedIn"), ("builder", "AWS articles"), ("podcast", "Podcast"), ("credly", "Credly")],
         "faq_h2": "Frequently asked questions",
         "lang_all": "Yes. Every course has an English and a Portuguese version, with the same questions and explanations. Just pick PT or EN on the card.",
         "lang_some": "It depends on the course. {both} come in English and Portuguese, with the same questions and explanations: just pick PT or EN on the card. {only} are available in English.",
@@ -260,6 +276,7 @@ LINK_ICONS = {
     "linkedin": '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/>',
     "builder": '<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/><path d="M9 13h7"/><path d="M9 17h5"/>',
     "credly": '<circle cx="12" cy="9" r="6"/><path d="M8.5 14l-1.5 7 5-3 5 3-1.5-7"/>',
+    "podcast": '<path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/>',
 }
 
 e = html.escape
@@ -305,7 +322,7 @@ def jsonld(lang, t):
     url = SITE + t["path"]
     person = {"@type": "Person", "@id": SITE + "#guilherme", "name": PROFILE["name"],
               "description": "AWS Golden Jacket", "image": SITE + "img/foto.webp",
-              "sameAs": [PROFILE["linkedin"], PROFILE["credly"], PROFILE["builder"]]}
+              "sameAs": [PROFILE["linkedin"], PROFILE["credly"], PROFILE["builder"], PROFILE["podcast"]]}
     items = [{"@type": "ListItem", "position": i + 1, "item": {
         "@type": "Course", "name": f'{c["full"]} ({c["code"]})', "description": c["desc"][lang],
         "url": clean_url(c, eff_lang(c, lang)), "inLanguage": TEXT[eff_lang(c, lang)]["html_lang"], "image": SITE + f'img/{c["id"]}-{eff_lang(c, lang)}.webp',
@@ -452,6 +469,19 @@ def page(lang):
       <h2 id="benefits-h">{e(t["benefits_h2"])}</h2>
       <ul>{benefits}
       </ul>
+    </section>
+
+    <section class="podcast" aria-labelledby="podcast-h">
+      <img src="{p}img/podcast-capa.webp?v={v}" width="600" height="600" loading="lazy" decoding="async" alt="{e(t["pod_alt"])}">
+      <div>
+        <p class="kicker">{e(t["pod_kicker"])}</p>
+        <h2 id="podcast-h">AWS em 5 Minutos</h2>
+        <p class="pod-p">{e(t["pod_p"])}</p>
+        <p class="pod-eps-h">{e(t["pod_eps"])}</p>
+        <ul class="pod-eps">{"".join(f"<li>{e(x)}</li>" for x in PODCAST_EPS)}</ul>
+        <a class="listen" href="{PROFILE["podcast"]}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true">{LINK_ICONS["podcast"]}</svg>{e(t["pod_btn"])}</a>
+        <p class="pod-note">{e(t["pod_note"])}</p>
+      </div>
     </section>
 
     <section class="author" aria-labelledby="author-h">

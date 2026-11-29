@@ -296,3 +296,25 @@ footer { padding-top: 48px; padding-bottom: 40px; color: var(--faint); font-size
   *, *::before, *::after { transition: none !important; }
 }
 .lv-specialty { --acc: #9a7bff; }
+
+/* ---------- podcast ---------- */
+.podcast {
+  margin-top: 56px; display: grid; gap: 24px; align-items: center; grid-template-columns: 1fr;
+  padding: 30px; border-radius: calc(var(--radius) + 6px);
+  background: linear-gradient(135deg, rgba(245, 196, 81, 0.10), rgba(245, 196, 81, 0.02) 60%), var(--panel);
+  border: 1px solid var(--line);
+}
+@media (min-width: 720px) { .podcast { grid-template-columns: 240px 1fr; padding: 36px 40px; gap: 40px; } }
+.podcast img { width: 100%; max-width: 240px; height: auto; border-radius: 18px; box-shadow: 0 24px 60px -24px rgba(245, 196, 81, 0.6); }
+.pod-p { margin-top: 12px; color: var(--muted); max-width: 66ch; }
+.pod-eps-h { margin-top: 18px; font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--faint); }
+.pod-eps { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 8px; }
+.pod-eps li { padding: 5px 12px; border-radius: 999px; font-size: 14px; font-weight: 600; color: var(--ink); background: var(--panel-2); border: 1px solid var(--line); }
+.listen {
+  margin-top: 22px; display: inline-flex; align-items: center; gap: 10px; min-height: 50px; padding: 0 24px; border-radius: 999px;
+  background: linear-gradient(135deg, var(--gold-hi), var(--gold) 55%, #f0a531); color: var(--ink-on-gold);
+  font-weight: 600; font-size: 16px; text-decoration: none; transition: transform .2s;
+}
+.listen svg { width: 20px; height: 20px; stroke-width: 2.2; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; }
+.listen:hover { transform: translateY(-2px); }
+.pod-note { margin-top: 12px; font-size: 14px; color: var(--faint); }
