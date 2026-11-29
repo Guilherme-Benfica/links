@@ -8,7 +8,7 @@ import pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = "https://guilherme-benfica.github.io/links/"
-VERSION = "15"  # aumente quando mudar style.css ou as imagens (evita cache antigo)
+VERSION = "16"  # aumente quando mudar style.css ou as imagens (evita cache antigo)
 
 PROFILE = {
     "name": "Guilherme Benfica",
@@ -281,6 +281,18 @@ LINK_ICONS = {
 
 e = html.escape
 
+# Bandeiras do seletor de idioma (SVG próprio: o Windows não mostra emoji de bandeira)
+_US_STRIPES = "".join(f'<rect y="{i * 14 / 13:.3f}" width="21" height="{14 / 13:.3f}" fill="#fff"/>' for i in range(1, 13, 2))
+_US_STARS = "".join(f'<circle cx="{1.2 + 1.5 * x + (0.75 if y % 2 else 0):.2f}" cy="{1.1 + 1.25 * y:.2f}" r=".38" fill="#fff"/>'
+                    for y in range(5) for x in range(5 if y % 2 == 0 else 4))
+FLAGS = {
+    "pt": '<svg class="flag" viewBox="0 0 21 14" aria-hidden="true"><rect width="21" height="14" fill="#009c3b"/>'
+          '<path d="M1.8 7 10.5 1.3 19.2 7 10.5 12.7z" fill="#ffdf00"/><circle cx="10.5" cy="7" r="3.5" fill="#002776"/>'
+          '<path d="M7.1 6.3c2.2-.4 4.8.1 6.8 1.3" stroke="#fff" stroke-width=".7" fill="none"/></svg>',
+    "en": f'<svg class="flag" viewBox="0 0 21 14" aria-hidden="true"><rect width="21" height="14" fill="#b22234"/>{_US_STRIPES}'
+          f'<rect width="8.4" height="{7 * 14 / 13:.3f}" fill="#3c3b6e"/>{_US_STARS}</svg>',
+}
+
 
 def course_link(c, lang):
     """Link da Udemy com o código de indicação e, se houver, o cupom gratuito."""
@@ -354,7 +366,7 @@ def page(lang):
         label = t["lang_pt"] if code == "pt" else t["lang_en"]
         hl = "pt-BR" if code == "pt" else "en"
         cur = ' aria-current="page"' if here else ""
-        return f'<a href="{href}" hreflang="{hl}" lang="{hl}"{cur}><span class="lang-code">{code.upper()}</span><span class="lang-name">{label}</span></a>'
+        return f'<a href="{href}" hreflang="{hl}" lang="{hl}"{cur}>{FLAGS[code]}<span class="lang-code">{code.upper()}</span><span class="lang-name">{label}</span></a>'
 
     n_courses = len(COURSES)
     stat_values = (str(n_courses), str(5 * n_courses), fmt_num(sum(5 * c["q"] for c in COURSES), t["thousands"]))
@@ -443,7 +455,7 @@ def page(lang):
 
   <header class="topbar">
     <a class="brand" href="./"><span class="hex" aria-hidden="true"></span>{PROFILE["name"]}</a>
-    <nav class="lang" aria-label="{e(t["lang_label"])}">{lang_link("pt")}{lang_link("en")}</nav>
+    <nav class="lang" translate="no" aria-label="{e(t["lang_label"])}">{lang_link("pt")}{lang_link("en")}</nav>
   </header>
 
   <main>

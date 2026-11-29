@@ -91,6 +91,7 @@ svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; 
 .lang a:hover { color: var(--ink); }
 .lang a[aria-current="page"] { background: linear-gradient(135deg, var(--gold-hi), var(--gold)); color: var(--ink-on-gold); box-shadow: 0 6px 18px -8px rgba(245, 196, 81, 0.8); }
 .lang-code { font-family: var(--display); font-weight: 800; letter-spacing: 0.04em; }
+.flag { stroke: none; width: 21px; height: 14px; flex: none; border-radius: 3px; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.28); }
 @media (max-width: 560px) { .lang-name { display: none; } .lang a { padding: 0 14px; } }
 
 main, footer { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 16px; }
