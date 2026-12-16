@@ -1,18 +1,25 @@
-# Simulados AWS: Guilherme Benfica
+# Simulados, artigos e podcast: Guilherme Benfica
 
-Página dos meus simulados AWS na Udemy, em português e inglês. HTML e CSS estáticos, sem dependências nem frameworks.
+Site dos meus simulados de certificação na Udemy (AWS e Microsoft Azure), dos meus artigos e do podcast AWS em 5 Minutos, em português e inglês. HTML e CSS estáticos, sem dependências nem frameworks.
 
-- Português: `https://guilherme-benfica.github.io/links/`
-- Inglês: `https://guilherme-benfica.github.io/links/en/`
+| Página | Português | Inglês |
+|---|---|---|
+| Início (simulados por provedor, últimos artigos, podcast, FAQ) | `/links/` | `/links/en/` |
+| Artigos (cada card abre o artigo completo na AWS Community ou no Medium) | `/links/artigos/` | `/links/en/articles/` |
+| Podcast (Spotify e Deezer) | `/links/podcast/` | `/links/en/podcast/` |
+
+Um provedor pode ser aberto direto pelo link: `/links/#azure`, `/links/#aws`.
 
 ## Como editar
 
 Textos, cursos e links ficam em **`tools/build_pages.py`**:
 
-- **Cursos e links da Udemy:** lista `COURSES` (um link para cada idioma). Curso que existe em um idioma só: deixe a chave do outro idioma fora de `url` e `coupon`. O card some com o botão PT / EN e mostra "em inglês". Para lançar a versão em português, é só acrescentar `pt`.
+- **Provedores (abas):** lista `PROVIDERS`. Google Cloud e Claude estão como `"soon"` (aba "Em breve"). Para lançar, troque para `"live"` e adicione os cursos com `"provider"` igual ao `id` do provedor.
+- **Cursos e links da Udemy:** lista `COURSES` (um link para cada idioma, com o código de indicação). Curso que existe em um idioma só: deixe a chave do outro idioma fora de `url` e `coupon`. O card some com o botão PT / EN e mostra "em inglês". Para lançar a versão em português, é só acrescentar `pt`.
 - **Cupom:** `coupon` de cada idioma. Os números do topo (certificações, simulados, questões) são calculados sozinhos a partir da lista.
-- **Textos da página:** dicionário `TEXT` (`pt` e `en`). A primeira pergunta do FAQ lista sozinha os cursos com e sem português. A pergunta "Qual simulado devo fazer primeiro?" cita os códigos à mão: atualize quando lançar um curso novo.
-- **Imagem de compartilhamento (LinkedIn, WhatsApp):** `OG_IMAGE`. Ao trocar a imagem, mude o nome do arquivo (`-v3`) e o valor em `OG_IMAGE`, porque as redes guardam a imagem antiga em cache. Para o LinkedIn atualizar a prévia de um link já colado, use o Post Inspector: https://www.linkedin.com/post-inspector/
+- **Artigos:** lista `ARTICLES` (do mais novo para o mais antigo), com plataforma (`builder` = AWS Community, `medium`), idioma, tema (define o ícone e a cor do card) e link. `HOME_ARTICLES` escolhe os 3 que aparecem na página inicial.
+- **Textos das páginas:** dicionário `TEXT` (`pt` e `en`, com uma parte para cada página). A primeira pergunta do FAQ lista sozinha os cursos com e sem português. A pergunta "Qual simulado devo fazer primeiro?" cita os códigos à mão: atualize quando lançar um curso novo.
+- **Imagem de compartilhamento (LinkedIn, WhatsApp):** `OG_IMAGE`, uma por página. Ao trocar a imagem, mude o nome do arquivo (`-v4`, `-v5`...) e o valor em `OG_IMAGE`, porque as redes guardam a imagem antiga em cache. Para o LinkedIn atualizar a prévia de um link já colado, use o Post Inspector: https://www.linkedin.com/post-inspector/
 
 Depois de editar, gere as páginas de novo:
 
@@ -20,19 +27,19 @@ Depois de editar, gere as páginas de novo:
 python3 tools/build_pages.py
 ```
 
-Isso reescreve `index.html`, `en/index.html` e `sitemap.xml`. Se mudar `style.css` ou alguma imagem, aumente `VERSION` no script para o navegador não usar a versão antiga em cache.
+Isso reescreve as seis páginas (`index.html`, `artigos/`, `podcast/` e as versões em `en/`) e o `sitemap.xml`. Se mudar `style.css` ou alguma imagem, aumente `VERSION` no script para o navegador não usar a versão antiga em cache.
 
 ## Estrutura
 
-- `style.css`: visual das duas páginas
-- `site.js`: botões PT / EN de cada curso e aviso de idioma
-- `img/`: capas dos cursos (`{id}-pt.webp` e `{id}-en.webp`, 750x422), selos (`badge-{id}.webp`, 240x240), foto e imagens de compartilhamento 1200x630 (`og-bilingue-v2.jpg`, `og-en-v2.jpg`)
+- `style.css`: visual das páginas
+- `site.js`: abas por provedor, botões PT / EN de cada curso e aviso de idioma
+- `img/`: capas dos cursos (`{id}-pt.webp` e `{id}-en.webp`, 750x422), selos (`badge-{id}.webp`, 240x240), foto (`foto-v2.webp`), capa do podcast, logos oficiais do Spotify e da Deezer (usados sem alteração, como pedem as regras das marcas) e imagens de compartilhamento 1200x630
 - `fonts/`: Bricolage Grotesque e Instrument Sans (SIL Open Font License)
 - `favicon.svg`
 
 ## SEO
 
-Cada idioma tem a própria URL, com `hreflang`, `canonical`, Open Graph e dados estruturados (Course, Person e FAQ). Para indexar mais rápido, envie `https://guilherme-benfica.github.io/links/sitemap.xml` no Google Search Console.
+Cada página tem uma URL por idioma, com `hreflang`, `canonical`, Open Graph e dados estruturados (Course, Person, FAQ, Article e PodcastSeries). Para indexar mais rápido, envie `https://guilherme-benfica.github.io/links/sitemap.xml` no Google Search Console.
 
 ## Segurança
 

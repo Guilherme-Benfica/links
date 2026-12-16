@@ -12,4 +12,28 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://guilherme-benfica.github.io/links/en/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://guilherme-benfica.github.io/links/"/>
   </url>
+  <url>
+    <loc>https://guilherme-benfica.github.io/links/artigos/</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://guilherme-benfica.github.io/links/artigos/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://guilherme-benfica.github.io/links/en/articles/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://guilherme-benfica.github.io/links/artigos/"/>
+  </url>
+  <url>
+    <loc>https://guilherme-benfica.github.io/links/en/articles/</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://guilherme-benfica.github.io/links/artigos/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://guilherme-benfica.github.io/links/en/articles/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://guilherme-benfica.github.io/links/artigos/"/>
+  </url>
+  <url>
+    <loc>https://guilherme-benfica.github.io/links/podcast/</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://guilherme-benfica.github.io/links/podcast/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://guilherme-benfica.github.io/links/en/podcast/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://guilherme-benfica.github.io/links/podcast/"/>
+  </url>
+  <url>
+    <loc>https://guilherme-benfica.github.io/links/en/podcast/</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://guilherme-benfica.github.io/links/podcast/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://guilherme-benfica.github.io/links/en/podcast/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://guilherme-benfica.github.io/links/podcast/"/>
+  </url>
 </urlset>
