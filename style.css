@@ -177,6 +177,8 @@ h2 { font-family: var(--display); font-weight: 800; font-size: clamp(30px, 4.6vw
   border: 1px solid rgba(160, 150, 255, 0.24);
 }
 @media (min-width: 760px) { .videos { grid-template-columns: 300px 1fr; gap: 36px; padding: 30px 36px; } }
+@media (min-width: 760px) { .videos:has(.vid-fig) { grid-template-columns: minmax(0, 340px) 1fr; } }
+@media (min-width: 980px) { .videos:has(.vid-fig) { grid-template-columns: minmax(0, 460px) 1fr; } }
 .vid-media {
   position: relative; aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden;
   border: 1px solid rgba(201, 211, 240, 0.22);
@@ -191,6 +193,19 @@ h2 { font-family: var(--display); font-weight: 800; font-size: clamp(30px, 4.6vw
 .vid-bar { position: absolute; left: 16px; right: 66px; bottom: 18px; height: 5px; border-radius: 3px; background: rgba(255, 255, 255, 0.22); }
 .vid-bar i { display: block; width: 38%; height: 100%; border-radius: 3px; background: var(--gold); }
 .vid-time { position: absolute; right: 14px; bottom: 11px; font-size: 13px; font-weight: 600; color: #e6ebfa; }
+/* aula de verdade no lugar da tela de enfeite */
+.vid-fig { margin: 0; display: grid; gap: 10px; min-width: 0; }
+.vid-media.has-video { aspect-ratio: 16 / 9; background: #0b1430; }
+.vid-media.has-video::before { display: none; }
+.vid-video { position: absolute; inset: 0; width: 100%; height: 100%; display: block; object-fit: cover; background: #0b1430; }
+/* a capa inteira é o botão de play; o círculo dourado fica no centro */
+.vid-media.has-video .vid-play { left: 0; top: 0; width: 100%; height: 100%; margin: 0; border: 0; padding: 0; border-radius: 0; background: transparent; box-shadow: none; cursor: pointer; z-index: 1; transition: opacity .2s; }
+.vid-media.has-video .vid-play::before { content: ""; position: absolute; left: 50%; top: 50%; width: 64px; height: 64px; margin: -32px 0 0 -32px; border-radius: 50%; background: linear-gradient(135deg, var(--gold-hi), var(--gold)); box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45); transition: transform .2s; }
+.vid-media.has-video .vid-play::after { left: 50%; top: 50%; margin: -13px 0 0 -7px; }
+.vid-media.has-video .vid-play:hover::before { transform: scale(1.08); }
+.vid-media.has-video .vid-play:focus-visible::before { outline: 3px solid #fff; outline-offset: 3px; }
+.vid-media.has-video.is-playing .vid-play { opacity: 0; pointer-events: none; }
+.vid-note { font-size: 14px; color: var(--muted); text-align: center; }
 a.vid-media { display: block; text-decoration: none; }
 a.vid-media .vid-play { transition: transform .2s; }
 a.vid-media:hover .vid-play { transform: scale(1.08); }

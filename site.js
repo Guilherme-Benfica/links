@@ -111,3 +111,13 @@
   var y = String(new Date().getFullYear());
   document.querySelectorAll('[data-year]').forEach(function (el) { el.textContent = y; });
 })();
+(function () {
+  /* some o botão dourado assim que a aula começa a tocar */
+  document.querySelectorAll('.vid-media.has-video').forEach(function (box) {
+    var v = box.querySelector('video'), btn = box.querySelector('.vid-play');
+    if (!v) return;
+    v.controls = false;   /* capa limpa; os controles voltam quando a aula começa (sem JavaScript eles ficam sempre) */
+    v.addEventListener('play', function () { box.classList.add('is-playing'); v.controls = true; });
+    if (btn) btn.addEventListener('click', function () { var r = v.play(); if (r && r.catch) r.catch(function () {}); });
+  });
+})();

@@ -16,7 +16,7 @@ import pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = "https://guilherme-benfica.github.io/links/"
-VERSION = "20"  # aumente quando mudar style.css, site.js ou as imagens (evita cache antigo)
+VERSION = "21"  # aumente quando mudar style.css, site.js ou as imagens (evita cache antigo)
 
 PROFILE = {
     "name": "Guilherme Benfica",
@@ -49,6 +49,8 @@ GOOGLE_SITE_VERIFICATION = ""
 # Cursos em vídeo (seção logo abaixo do topo da página inicial).
 # "soon" mostra "Em breve" com o link do simulado do mesmo exame. Ao publicar: "status": "live" e "url" com o link da Udemy.
 VIDEO = {"status": "live", "course": "clf", "length": "5h21",
+         # aula de amostra tocada no site (capa como imagem inicial; legenda em português)
+         "lesson": {"src": "media/aula-a-grade-do-curso.mp4", "vtt": "media/aula-a-grade-do-curso.vtt", "poster": "img/capa-curso-clf.webp"},
          "url": "https://www.udemy.com/course/curso-aws-cloud-practitioner/?referralCode=61F5CF0DAD5C7243453F"}
 
 # Provedores, na ordem das abas. "soon" = aba "Em breve", sem cursos ainda.
@@ -294,7 +296,8 @@ TEXT = {
             "vid_h2": "Aulas passo a passo, em português",
             "vid_p": "O primeiro é o AWS Cloud Practitioner (CLF-C02), para quem está começando na nuvem: conceitos, segurança, serviços principais, preços e suporte, explicados do zero.",
             "vid_btn_exam": "Ver o simulado do {code}", "vid_follow": "Seguir no LinkedIn", "vid_btn_live": "Ver o curso na Udemy",
-            "vid_p_live": "O primeiro é o AWS Cloud Practitioner (CLF-C02), do zero: conceitos, segurança, serviços principais, preços e suporte, com testes em cada seção e um simulado final.",
+            "vid_p_live": "O primeiro é o AWS Cloud Practitioner (CLF-C02), do zero: conceitos, segurança, serviços principais, preços e suporte, em 5h21 de aulas, com testes em cada seção e um simulado final.",
+            "vid_note": "Veja uma aula: A grade do curso · 2\u00a0min", "vid_play": "Assistir à aula A grade do curso", "vid_aria": "Aula A grade do curso, do curso AWS Cloud Practitioner",
             "courses_kicker": "Simulados na Udemy",
             "courses_h2": "Escolha sua certificação",
             "tabs_label": "Escolha o provedor de nuvem",
@@ -394,7 +397,8 @@ TEXT = {
             "vid_h2": "Step-by-step lessons, in Portuguese",
             "vid_p": "The first one is AWS Cloud Practitioner (CLF-C02), for anyone starting out in the cloud: concepts, security, core services, pricing, and support, explained from scratch.",
             "vid_btn_exam": "See the {code} practice exams", "vid_follow": "Follow on LinkedIn", "vid_btn_live": "View the course on Udemy",
-            "vid_p_live": "The first one is AWS Cloud Practitioner (CLF-C02), in Portuguese and from scratch: concepts, security, core services, pricing, and support, with quizzes in every section and a final practice exam.",
+            "vid_p_live": "The first one is AWS Cloud Practitioner (CLF-C02), in Portuguese and from scratch: concepts, security, core services, pricing, and support, in 5h 21min of lessons, with quizzes in every section and a final practice exam.",
+            "vid_note": "Watch a lesson (in Portuguese): the course roadmap · 2\u00a0min", "vid_play": "Play the course roadmap lesson", "vid_aria": "Lesson from the AWS Cloud Practitioner course, in Portuguese: the course roadmap",
             "courses_kicker": "Practice exams on Udemy",
             "courses_h2": "Choose your certification",
             "tabs_label": "Choose the cloud provider",
@@ -590,7 +594,7 @@ def head(page, lang, title, description, ld):
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self'; font-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>{e(title)}</title>
   <meta name="description" content="{e(description)}">
@@ -821,14 +825,27 @@ def videos_html(lang, p):
     else:
         tag = h["vid_soon"]
         links = exam + f'<li><a class="pill-link" href="{PROFILE["linkedin"]}" target="_blank" rel="noopener">{svg(LINK_ICONS["linkedin"])}{e(h["vid_follow"])}</a></li>'
-    # com o curso publicado, a "tela" de vídeo também abre o curso (só para mouse e toque; o teclado usa o botão)
-    media_tag, media_attrs = ("a", f' href="{e(VIDEO["url"])}" target="_blank" rel="noopener" tabindex="-1"') if live else ("div", "")
+    les = VIDEO.get("lesson") if live else None
+    if les:
+        # aula de verdade: só baixa quando a pessoa aperta o play (preload none), com a capa do curso por cima
+        media = f'''<figure class="vid-fig">
+        <div class="vid-media has-video">
+          <video class="vid-video" controls preload="none" playsinline poster="{p}{les["poster"]}?v={VERSION}" aria-label="{e(h["vid_aria"])}">
+            <source src="{p}{les["src"]}?v={VERSION}" type="video/mp4">
+            <track kind="captions" src="{p}{les["vtt"]}?v={VERSION}" srclang="pt" label="Português">
+          </video>
+          <button class="vid-play" type="button" aria-label="{e(h["vid_play"])}"></button>
+        </div>
+        <figcaption class="vid-note">{e(h["vid_note"])}</figcaption>
+      </figure>'''
+    else:
+        media = f'''<div class="vid-media" aria-hidden="true">
+        <img class="vid-badge" src="{p}img/badge-{c["id"]}.webp?v={VERSION}" width="240" height="240" alt="" loading="lazy">
+        <span class="vid-play"></span><span class="vid-bar"><i></i></span><span class="vid-time">05:12</span>
+      </div>'''
     return f'''
     <section class="videos" id="cursos-em-video" aria-labelledby="videos-h">
-      <{media_tag} class="vid-media" aria-hidden="true"{media_attrs}>
-        <img class="vid-badge" src="{p}img/badge-{c["id"]}.webp?v={VERSION}" width="240" height="240" alt="" loading="lazy">
-        <span class="vid-play"></span><span class="vid-bar"><i></i></span><span class="vid-time">{e(VIDEO.get("length", "05:12")) if live else "05:12"}</span>
-      </{media_tag}>
+      {media}
       <div class="vid-body">
         <p class="kicker">{e(h["vid_kicker"])} <span class="vid-tag">{e(tag)}</span></p>
         <h2 id="videos-h">{e(h["vid_h2"])}</h2>
