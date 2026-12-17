@@ -15,7 +15,7 @@ import pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = "https://guilherme-benfica.github.io/links/"
-VERSION = "18"  # aumente quando mudar style.css, site.js ou as imagens (evita cache antigo)
+VERSION = "19"  # aumente quando mudar style.css, site.js ou as imagens (evita cache antigo)
 
 PROFILE = {
     "name": "Guilherme Benfica",
@@ -37,13 +37,17 @@ PAGES = {
 # Imagem de compartilhamento (LinkedIn, WhatsApp). O nome muda (v4, v5...) quando a imagem muda,
 # porque as redes guardam a imagem antiga em cache.
 OG_IMAGE = {
-    "home": {"pt": "og-bilingue-v4.jpg", "en": "og-en-v4.jpg"},
+    "home": {"pt": "og-bilingue-v5.jpg", "en": "og-en-v5.jpg"},
     "articles": {"pt": "og-artigos-v1.jpg", "en": "og-artigos-v1.jpg"},
     "podcast": {"pt": "og-podcast-v1.jpg", "en": "og-podcast-v1.jpg"},
 }
 
-# Podcast gratuito (episódios em português)
-PODCAST_EPS = ["EC2", "S3", "Lambda", "RDS", "IAM", "VPC", "DynamoDB", "CloudWatch", "Elastic Load Balancing", "Auto Scaling"]
+# Google Search Console: cole aqui só o valor de "content" da tag HTML de verificação (vazio = sem tag)
+GOOGLE_SITE_VERIFICATION = ""
+
+# Cursos em vídeo (seção logo abaixo do topo da página inicial).
+# "soon" mostra "Em breve" com o link do simulado do mesmo exame. Ao publicar: "status": "live" e "url" com o link da Udemy.
+VIDEO = {"status": "soon", "course": "clf", "url": ""}
 
 # Provedores, na ordem das abas. "soon" = aba "Em breve", sem cursos ainda.
 # Para lançar um provedor: troque "status" para "live" e adicione os cursos dele em COURSES com "provider" igual ao "id".
@@ -278,12 +282,16 @@ TEXT = {
         "art_aria": "{title}: abre o artigo completo no site {platform}",
         "home": {
             "title": "Simulados AWS e Microsoft Azure | AZ-900, AI-901, SAA-C03, SAP-C03 e mais",
-            "description": "Simulados com todas as respostas comentadas para {n} certificações AWS e Microsoft Azure: AZ-900, AI-901, CLF-C02, AIF-C01, SAA-C03, SAP-C03, SCS-C03 e mais. Feitos por quem tem 37 certificações em nuvem.",
+            "description": "Simulados com todas as respostas comentadas para {n} certificações AWS e Microsoft Azure (AZ-900, AI-901, CLF-C02, SAA-C03, SAP-C03 e mais) e cursos em vídeo. Feitos por quem tem 37 certificações em nuvem.",
             "eyebrow": "AWS Golden Jacket · Azure Solutions Architect Expert",
-            "h1": "Simulados AWS e Azure com <em>todas as respostas</em> comentadas",
-            "lede": "Questões escritas a partir do guia oficial de cada exame, no formato e no tempo da prova. Em cada uma, você entende por que a certa está certa e por que as outras estão erradas.",
+            "h1": "Simulados e cursos em vídeo para certificações de <em>nuvem&nbsp;e&nbsp;IA</em>",
+            "lede": "Simulados escritos a partir do guia oficial de cada exame, no formato e no tempo da prova, com todas as respostas comentadas. E cursos em vídeo, com aulas passo a passo.",
             "cta": "Escolher meu simulado",
             "stat_labels": ("certificações", "simulados completos", "questões comentadas"), "thousands": ".",
+            "vid_kicker": "Cursos em vídeo", "vid_soon": "Em breve", "vid_new": "Novo",
+            "vid_h2": "Aulas passo a passo, em português",
+            "vid_p": "O primeiro é o AWS Cloud Practitioner (CLF-C02), para quem está começando na nuvem: conceitos, segurança, serviços principais, preços e suporte, explicados do zero.",
+            "vid_btn_exam": "Ver o simulado do {code}", "vid_follow": "Seguir no LinkedIn", "vid_btn_live": "Ver o curso na Udemy",
             "courses_kicker": "Simulados na Udemy",
             "courses_h2": "Escolha sua certificação",
             "tabs_label": "Escolha o provedor de nuvem",
@@ -296,7 +304,7 @@ TEXT = {
             "btn_by_lang": {"pt": "Ver simulado na Udemy", "en": "Ver simulado em inglês na Udemy"},
             "aria_by_lang": {"pt": "Abrir o simulado {code} {name} em português na Udemy", "en": "Abrir o simulado {code} {name} em inglês na Udemy"},
             "meta": "5 simulados · {q} questões cada", "meta_only": {"en": " · em inglês"},
-            "benefits_h2": "O que você encontra em cada curso",
+            "benefits_h2": "O que você encontra em cada simulado",
             "benefits": [
                 ("Todas as alternativas explicadas", "Por que a certa está certa e por que cada uma das outras está errada."),
                 ("Um exemplo prático por questão", "Cada explicação traz um cenário real para fixar o conceito."),
@@ -310,7 +318,6 @@ TEXT = {
             "car_prev": "Artigos anteriores", "car_next": "Próximos artigos",
             "pod_kicker": "Podcast grátis",
             "pod_p": "Um serviço da AWS por episódio, em cerca de 5 minutos: o que é, como funciona, quando usar, quando não usar e o erro mais comum. Para estudar no trânsito, na academia ou antes da prova.",
-            "pod_eps": "Temporada 1",
             "author_kicker": "Quem escreveu",
             "author_h2": "Feito por quem tem 37 certificações em nuvem",
             "author_p": "Sou Guilherme Benfica, engenheiro de software sênior com 37 certificações em nuvem: sou AWS Golden Jacket, com todas as certificações AWS ativas, e Azure Solutions Architect Expert. Cada prova exigiu meses de preparação, e foi assim que aprendi o que realmente decide a aprovação: interpretar o cenário, e não decorar respostas. Esses simulados reúnem essa experiência.",
@@ -319,6 +326,8 @@ TEXT = {
             "lang_all": "Sim. Todos os cursos têm uma versão em português e outra em inglês, com as mesmas questões e explicações. É só escolher PT ou EN no card.",
             "lang_some": "Depende do curso. {both} têm uma versão em português e outra em inglês, com as mesmas questões e explicações: é só escolher PT ou EN no card. {only} estão disponíveis em inglês.",
             "and": " e ",
+            "video_soon": "Sim. O primeiro é o AWS Cloud Practitioner (CLF-C02), em português, com aulas passo a passo para quem está começando. Quando ele for publicado, o link aparece aqui no site.",
+            "video_live": "Sim. O primeiro é o AWS Cloud Practitioner (CLF-C02), em português, com aulas passo a passo para quem está começando. O link está na seção Cursos em vídeo, no topo da página.",
             "faq": [
                 ("Os simulados são em português?", "{lang_answer}"),
                 ("Qual simulado devo fazer primeiro?", "Comece pelo seu objetivo. Na AWS: nuvem em geral (CLF-C02), IA sem programação (AIF-C01 e AIB-C01), arquitetura (SAA-C03 e depois SAP-C03), desenvolvimento (DVA-C03), operações (SOA-C03), DevOps (DOP-C02), dados (DEA-C01), machine learning (MLA-C02), IA generativa para desenvolvedores (AIP-C01) ou segurança (SCS-C03). No Azure: fundamentos de nuvem (AZ-900) ou fundamentos de IA (AI-901). Quem está começando pode partir do CLF-C02 ou do AZ-900."),
@@ -326,6 +335,7 @@ TEXT = {
                 ("Preciso saber programar?", "Para o CLF-C02, o AIF-C01, o AIB-C01 e o AZ-900, não. O AI-901 é de fundamentos, mas cobra o uso do Microsoft Foundry, então ajuda conhecer o básico de Python. Os demais cursos AWS são de nível Associate, Professional ou Specialty e esperam experiência prática: o DVA-C03 e o DOP-C02 pedem familiaridade com desenvolvimento e automação, o DEA-C01 com pipelines de dados, e o MLA-C02 e o AIP-C01 com machine learning e desenvolvimento de IA."),
                 ("O link do card já aplica o cupom?", "Quando há cupom ativo, sim: o link do card já leva o cupom. Cupons da Udemy têm prazo e limite de usos, então, se o preço aparecer cheio, o cupom expirou ou aquele curso está sem cupom no momento."),
                 ("Por quanto tempo tenho acesso?", "Na Udemy, o acesso ao curso é vitalício e inclui as atualizações dos simulados."),
+                ("Vai ter curso em vídeo?", "{video_answer}"),
                 ("Vai ter simulado de Google Cloud e do Claude?", "Sim, estão a caminho. Siga no LinkedIn para saber quando lançarem."),
             ],
             "img_alt": "Capa do curso de simulados {full} ({code})",
@@ -371,12 +381,16 @@ TEXT = {
         "art_aria": "{title}: opens the full article on {platform}",
         "home": {
             "title": "AWS and Microsoft Azure Practice Exams | AZ-900, AI-901, SAA-C03, SAP-C03 and more",
-            "description": "Practice exams with every answer explained for {n} AWS and Microsoft Azure certifications: AZ-900, AI-901, CLF-C02, AIF-C01, SAA-C03, SAP-C03, SCS-C03, and more. Built by someone with 37 cloud certifications.",
+            "description": "Practice exams with every answer explained for {n} AWS and Microsoft Azure certifications (AZ-900, AI-901, CLF-C02, SAA-C03, SAP-C03, and more), plus video courses. Built by someone with 37 cloud certifications.",
             "eyebrow": "AWS Golden Jacket · Azure Solutions Architect Expert",
-            "h1": "AWS and Azure practice exams with <em>every answer</em> explained",
-            "lede": "Questions written from each official exam guide, in the format and at the pace of the real exam. For each one, you learn why the right answer is right and why the others are wrong.",
+            "h1": "Practice exams and video courses for <em>cloud and AI</em> certifications",
+            "lede": "Practice exams written from each official exam guide, in the real exam's format and timing, with every answer explained. Plus video courses with step-by-step lessons.",
             "cta": "Choose my practice exam",
             "stat_labels": ("certifications", "full practice exams", "explained questions"), "thousands": ",",
+            "vid_kicker": "Video courses", "vid_soon": "Coming soon", "vid_new": "New",
+            "vid_h2": "Step-by-step lessons, in Portuguese",
+            "vid_p": "The first one is AWS Cloud Practitioner (CLF-C02), for anyone starting out in the cloud: concepts, security, core services, pricing, and support, explained from scratch.",
+            "vid_btn_exam": "See the {code} practice exams", "vid_follow": "Follow on LinkedIn", "vid_btn_live": "View the course on Udemy",
             "courses_kicker": "Practice exams on Udemy",
             "courses_h2": "Choose your certification",
             "tabs_label": "Choose the cloud provider",
@@ -389,7 +403,7 @@ TEXT = {
             "btn_by_lang": {"en": "View practice exams on Udemy", "pt": "View the Portuguese version on Udemy"},
             "aria_by_lang": {"en": "Open the {code} {name} practice exams in English on Udemy", "pt": "Open the {code} {name} practice exams in Portuguese on Udemy"},
             "meta": "5 exams · {q} questions each", "meta_only": {"pt": " · in Portuguese"},
-            "benefits_h2": "What you get in every course",
+            "benefits_h2": "What you get in every practice exam",
             "benefits": [
                 ("Every option explained", "Why the right answer is right and why each of the others is wrong."),
                 ("A practical example per question", "Each explanation includes a real scenario to lock in the concept."),
@@ -403,7 +417,6 @@ TEXT = {
             "car_prev": "Previous articles", "car_next": "Next articles",
             "pod_kicker": "Free podcast · in Portuguese",
             "pod_p": "One AWS service per episode, in about 5 minutes: what it is, how it works, when to use it, when not to, and the most common mistake. Study on your commute, at the gym, or right before the exam.",
-            "pod_eps": "Season 1",
             "author_kicker": "Who wrote them",
             "author_h2": "Built by someone with 37 cloud certifications",
             "author_p": "I'm Guilherme Benfica, a senior software engineer with 37 cloud certifications: an AWS Golden Jacket, holding every active AWS certification, and an Azure Solutions Architect Expert. Each exam took months of preparation, and that taught me what really decides the exam: reading the scenario, not memorizing answers. These practice exams bring that experience together.",
@@ -412,6 +425,8 @@ TEXT = {
             "lang_all": "Yes. Every course has an English and a Portuguese version, with the same questions and explanations. Just pick PT or EN on the card.",
             "lang_some": "It depends on the course. {both} come in English and Portuguese, with the same questions and explanations: just pick PT or EN on the card. {only} are available in English.",
             "and": ", and ",
+            "video_soon": "Yes. The first one is AWS Cloud Practitioner (CLF-C02), in Portuguese, with step-by-step lessons for beginners. When it launches, the link will show up here.",
+            "video_live": "Yes. The first one is AWS Cloud Practitioner (CLF-C02), in Portuguese, with step-by-step lessons for beginners. The link is in the Video courses section at the top of the page.",
             "faq": [
                 ("Are the practice exams available in Portuguese?", "{lang_answer}"),
                 ("Which practice exam should I take first?", "Start from your goal. On AWS: general cloud (CLF-C02), AI without coding (AIF-C01 and AIB-C01), architecture (SAA-C03, then SAP-C03), development (DVA-C03), operations (SOA-C03), DevOps (DOP-C02), data (DEA-C01), machine learning (MLA-C02), generative AI for developers (AIP-C01), or security (SCS-C03). On Azure: cloud fundamentals (AZ-900) or AI fundamentals (AI-901). If you are just starting, CLF-C02 or AZ-900 is a good first step."),
@@ -419,6 +434,7 @@ TEXT = {
                 ("Do I need to know how to code?", "Not for CLF-C02, AIF-C01, AIB-C01, or AZ-900. AI-901 is a fundamentals exam, but it covers using Microsoft Foundry, so basic Python helps. The other AWS courses are Associate, Professional, or Specialty level and expect hands-on experience: DVA-C03 and DOP-C02 expect familiarity with development and automation, DEA-C01 with data pipelines, and MLA-C02 and AIP-C01 with machine learning and AI development."),
                 ("Does the card link already apply the coupon?", "When a coupon is active, yes: the card link already carries it. Udemy coupons have an expiry date and a limited number of uses, so if the full price shows up, the coupon has expired or that course has no coupon right now."),
                 ("How long do I have access?", "On Udemy, course access is lifetime and includes updates to the practice exams."),
+                ("Will there be video courses?", "{video_answer}"),
                 ("Will there be Google Cloud and Claude practice exams?", "Yes, they are on the way. Follow me on LinkedIn to know when they launch."),
             ],
             "img_alt": "Course cover for the {full} ({code}) practice exams",
@@ -533,7 +549,8 @@ def faq_list(h):
     both = [c["code"] for c in courses if len(c["url"]) == 2]
     only = [c["code"] for c in courses if len(c["url"]) == 1]
     ans = h["lang_some"].format(both=join_codes(both, h), only=join_codes(only, h)) if only else h["lang_all"]
-    return [(q, a.replace("{lang_answer}", ans)) for q, a in h["faq"]]
+    vid = h["video_live"] if VIDEO["status"] == "live" else h["video_soon"]
+    return [(q, a.replace("{lang_answer}", ans).replace("{video_answer}", vid)) for q, a in h["faq"]]
 
 
 def eff_lang(c, lang):
@@ -563,6 +580,7 @@ def head(page, lang, title, description, ld):
     url = SITE + path
     other = "en" if lang == "pt" else "pt"
     og = SITE + "img/" + OG_IMAGE[page][lang]
+    gsv = f'\n  <meta name="google-site-verification" content="{e(GOOGLE_SITE_VERIFICATION)}">' if GOOGLE_SITE_VERIFICATION else ""
     return f'''<!DOCTYPE html>
 <html lang="{t["html_lang"]}">
 <head>
@@ -573,7 +591,7 @@ def head(page, lang, title, description, ld):
   <title>{e(title)}</title>
   <meta name="description" content="{e(description)}">
   <meta name="author" content="{PROFILE["name"]}">
-  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="robots" content="index, follow, max-image-preview:large">{gsv}
   <link rel="canonical" href="{url}">
   <link rel="alternate" hreflang="pt-BR" href="{SITE + PAGES[page]["pt"]}">
   <link rel="alternate" hreflang="en" href="{SITE + PAGES[page]["en"]}">
@@ -783,6 +801,36 @@ def providers_html(lang, p):
       <div class="ptabs" role="tablist" aria-label="{e(h["tabs_label"])}" hidden>{"".join(tabs)}</div>{"".join(panels)}'''
 
 
+PLAY_ICON = '<circle cx="12" cy="12" r="9"/><path d="M10.2 8.6v6.8l5.6-3.4z"/>'
+
+
+def videos_html(lang, p):
+    """Seção 'Cursos em vídeo': em breve (link do simulado do mesmo exame) ou publicado (link do curso)."""
+    h = TEXT[lang]["home"]
+    c = next(x for x in COURSES if x["id"] == VIDEO["course"])
+    live = VIDEO["status"] == "live" and VIDEO["url"]
+    if live:
+        tag = h["vid_new"]
+        links = f'<li><a class="cta" href="{e(VIDEO["url"])}" target="_blank" rel="noopener">{e(h["vid_btn_live"])} {ARROW_OUT}</a></li>'
+    else:
+        tag = h["vid_soon"]
+        links = (f'<li><a class="pill-link" href="{e(course_link(c, eff_lang(c, lang)))}" target="_blank" rel="noopener">{svg(ICONS[0])}{e(h["vid_btn_exam"].format(code=c["code"]))}</a></li>'
+                 f'<li><a class="pill-link" href="{PROFILE["linkedin"]}" target="_blank" rel="noopener">{svg(LINK_ICONS["linkedin"])}{e(h["vid_follow"])}</a></li>')
+    return f'''
+    <section class="videos" id="cursos-em-video" aria-labelledby="videos-h">
+      <div class="vid-media" aria-hidden="true">
+        <img class="vid-badge" src="{p}img/badge-{c["id"]}.webp?v={VERSION}" width="240" height="240" alt="" loading="lazy">
+        <span class="vid-play"></span><span class="vid-bar"><i></i></span><span class="vid-time">05:12</span>
+      </div>
+      <div class="vid-body">
+        <p class="kicker">{e(h["vid_kicker"])} <span class="vid-tag">{e(tag)}</span></p>
+        <h2 id="videos-h">{e(h["vid_h2"])}</h2>
+        <p class="vid-p">{e(h["vid_p"])}</p>
+        <ul class="follow">{links}</ul>
+      </div>
+    </section>'''
+
+
 def home_ld(lang):
     h = TEXT[lang]["home"]
     path = PAGES["home"][lang]
@@ -831,6 +879,7 @@ def home(lang):
       <ul class="stats">{stats}</ul>
       <ul class="badges" aria-hidden="true">{badges}</ul>
     </section>
+{videos_html(lang, p)}
 
     <section class="courses" id="simulados" aria-labelledby="courses-h">
       <p class="kicker">{e(h["courses_kicker"])}</p>
@@ -867,8 +916,6 @@ def home(lang):
         <p class="kicker">{e(h["pod_kicker"])}</p>
         <h2 id="podcast-h">AWS em 5 Minutos</h2>
         <p class="pod-p">{e(h["pod_p"])}</p>
-        <p class="pod-eps-h">{e(h["pod_eps"])}</p>
-        <ul class="pod-eps">{"".join(f"<li>{e(x)}</li>" for x in PODCAST_EPS)}</ul>
         {listen_row(lang, p)}
       </div>
     </section>

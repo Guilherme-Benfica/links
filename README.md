@@ -4,11 +4,11 @@ Site dos meus simulados de certificação na Udemy (AWS e Microsoft Azure), dos 
 
 | Página | Português | Inglês |
 |---|---|---|
-| Início (simulados por provedor, últimos artigos, podcast, FAQ) | `/links/` | `/links/en/` |
+| Início (cursos em vídeo, simulados por provedor, últimos artigos, podcast, FAQ) | `/links/` | `/links/en/` |
 | Artigos (cada card abre o artigo completo na AWS Community ou no Medium) | `/links/artigos/` | `/links/en/articles/` |
 | Podcast (Spotify e Deezer) | `/links/podcast/` | `/links/en/podcast/` |
 
-Um provedor pode ser aberto direto pelo link: `/links/#azure`, `/links/#aws`.
+Um provedor pode ser aberto direto pelo link: `/links/#azure`, `/links/#aws`. A seção de cursos em vídeo: `/links/#cursos-em-video`.
 
 ## Como editar
 
@@ -16,6 +16,7 @@ Textos, cursos e links ficam em **`tools/build_pages.py`**:
 
 - **Provedores (abas):** lista `PROVIDERS`. Google Cloud e Claude estão como `"soon"` (aba "Em breve"). Para lançar, troque para `"live"` e adicione os cursos com `"provider"` igual ao `id` do provedor.
 - **Cursos e links da Udemy:** lista `COURSES` (um link para cada idioma, com o código de indicação). Curso que existe em um idioma só: deixe a chave do outro idioma fora de `url` e `coupon`. O card some com o botão PT / EN e mostra "em inglês". Para lançar a versão em português, é só acrescentar `pt`.
+- **Cursos em vídeo:** dicionário `VIDEO`. Com `"status": "soon"`, a seção logo abaixo do topo mostra "Em breve" e leva ao simulado do mesmo exame. Quando o curso for publicado, troque para `"live"` e coloque o link da Udemy em `"url"`: a etiqueta vira "Novo", o botão passa a abrir o curso e a resposta do FAQ muda sozinha.
 - **Cupom:** `coupon` de cada idioma. Os números do topo (certificações, simulados, questões) são calculados sozinhos a partir da lista.
 - **Artigos:** lista `ARTICLES` (do mais novo para o mais antigo), com plataforma (`builder` = AWS Community, `medium`), idioma, tema (define o ícone e a cor do card) e link. `HOME_ARTICLES` escolhe os 3 que aparecem na página inicial.
 - **Textos das páginas:** dicionário `TEXT` (`pt` e `en`, com uma parte para cada página). A primeira pergunta do FAQ lista sozinha os cursos com e sem português. A pergunta "Qual simulado devo fazer primeiro?" cita os códigos à mão: atualize quando lançar um curso novo.
@@ -39,7 +40,7 @@ Isso reescreve as seis páginas (`index.html`, `artigos/`, `podcast/` e as vers�
 
 ## SEO
 
-Cada página tem uma URL por idioma, com `hreflang`, `canonical`, Open Graph e dados estruturados (Course, Person, FAQ, Article e PodcastSeries). Para indexar mais rápido, envie `https://guilherme-benfica.github.io/links/sitemap.xml` no Google Search Console.
+Cada página tem uma URL por idioma, com `hreflang`, `canonical`, Open Graph e dados estruturados (Course, Person, FAQ, Article e PodcastSeries). No Google Search Console, a propriedade é do tipo **Prefixo do URL** (`https://guilherme-benfica.github.io/links/`), verificada pela tag HTML: o valor de `content` vai em `GOOGLE_SITE_VERIFICATION`, no script. Depois de verificar, envie `sitemap.xml` em **Sitemaps**.
 
 ## Segurança
 

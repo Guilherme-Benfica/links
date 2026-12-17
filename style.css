@@ -169,6 +169,35 @@ h2 { font-family: var(--display); font-weight: 800; font-size: clamp(30px, 4.6vw
 .more:hover { text-decoration: underline; text-underline-offset: 4px; }
 .more:hover svg { transform: translateX(3px); }
 
+/* ---------- cursos em vídeo (logo abaixo do topo) ---------- */
+.videos {
+  display: grid; gap: 22px; align-items: center; grid-template-columns: 1fr; scroll-margin-top: 80px;
+  padding: 24px; border-radius: calc(var(--radius) + 6px);
+  background: linear-gradient(135deg, rgba(109, 92, 255, 0.16), rgba(245, 196, 81, 0.05) 65%), var(--panel);
+  border: 1px solid rgba(160, 150, 255, 0.24);
+}
+@media (min-width: 760px) { .videos { grid-template-columns: 300px 1fr; gap: 36px; padding: 30px 36px; } }
+.vid-media {
+  position: relative; aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden;
+  border: 1px solid rgba(201, 211, 240, 0.22);
+  background: radial-gradient(70% 80% at 82% 8%, rgba(109, 92, 255, 0.5), transparent 70%), linear-gradient(150deg, #1b2a6b, #0b1233 70%);
+  box-shadow: 0 24px 50px -26px rgba(109, 92, 255, 0.7);
+}
+@media (max-width: 759px) { .vid-media { aspect-ratio: 2 / 1; } }
+.vid-media::before { content: ""; position: absolute; inset: 0; background-image: radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1.3px); background-size: 16px 16px; opacity: .5; }
+.vid-badge { position: absolute; left: 14px; top: 12px; width: 50px; height: 50px; filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.5)); }
+.vid-play { position: absolute; left: 50%; top: 46%; width: 62px; height: 62px; margin: -31px 0 0 -31px; border-radius: 50%; background: linear-gradient(135deg, var(--gold-hi), var(--gold)); box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45); }
+.vid-play::after { content: ""; position: absolute; left: 24px; top: 18px; border-left: 20px solid var(--ink-on-gold); border-top: 13px solid transparent; border-bottom: 13px solid transparent; }
+.vid-bar { position: absolute; left: 16px; right: 66px; bottom: 18px; height: 5px; border-radius: 3px; background: rgba(255, 255, 255, 0.22); }
+.vid-bar i { display: block; width: 38%; height: 100%; border-radius: 3px; background: var(--gold); }
+.vid-time { position: absolute; right: 14px; bottom: 11px; font-size: 13px; font-weight: 600; color: #e6ebfa; }
+.vid-body .kicker { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.vid-tag { font-size: 12px; letter-spacing: 0.06em; padding: 3px 10px; border-radius: 999px; color: var(--ink-on-gold); background: linear-gradient(90deg, #ffb21f, #ff6a3d); }
+.videos h2 { font-size: clamp(26px, 3.4vw, 34px); }
+.vid-p { margin-top: 10px; color: var(--muted); max-width: 62ch; }
+.videos .follow { margin-top: 18px; }
+.videos .cta { margin-top: 0; }
+
 /* ---------- cursos: abas por provedor ---------- */
 .courses { padding: 48px 0 24px; scroll-margin-top: 80px; }
 .ptabs { margin-top: 26px; display: flex; flex-wrap: wrap; gap: 10px; }
@@ -345,9 +374,6 @@ h2 { font-family: var(--display); font-weight: 800; font-size: clamp(30px, 4.6vw
 @media (min-width: 720px) { .podcast { grid-template-columns: 240px 1fr; padding: 36px 40px; gap: 40px; } }
 .podcast > img { width: 100%; max-width: 240px; height: auto; border-radius: 18px; box-shadow: 0 24px 60px -24px rgba(245, 196, 81, 0.6); }
 .pod-p { margin-top: 12px; color: var(--muted); max-width: 66ch; }
-.pod-eps-h { margin-top: 18px; font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--faint); }
-.pod-eps { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 8px; }
-.pod-eps li { padding: 5px 12px; border-radius: 999px; font-size: 14px; font-weight: 600; color: var(--ink); background: var(--panel-2); border: 1px solid var(--line); }
 /* Botões com os logos oficiais, sem alteração: Spotify verde sobre fundo preto (regra da marca) e Deezer branco e roxo.
    O espaço livre em volta do logo segue a regra do Spotify (metade da altura do ícone). */
 .listen-row { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 12px; }
