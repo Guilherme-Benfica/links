@@ -9,13 +9,14 @@ Páginas geradas:
 
 Para editar textos ou links: altere PROVIDERS, COURSES, ARTICLES ou TEXT e rode  python3 tools/build_pages.py
 """
+import datetime
 import html
 import json
 import pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = "https://guilherme-benfica.github.io/links/"
-VERSION = "19"  # aumente quando mudar style.css, site.js ou as imagens (evita cache antigo)
+VERSION = "20"  # aumente quando mudar style.css, site.js ou as imagens (evita cache antigo)
 
 PROFILE = {
     "name": "Guilherme Benfica",
@@ -47,7 +48,8 @@ GOOGLE_SITE_VERIFICATION = ""
 
 # Cursos em vídeo (seção logo abaixo do topo da página inicial).
 # "soon" mostra "Em breve" com o link do simulado do mesmo exame. Ao publicar: "status": "live" e "url" com o link da Udemy.
-VIDEO = {"status": "soon", "course": "clf", "url": ""}
+VIDEO = {"status": "live", "course": "clf", "length": "5h21",
+         "url": "https://www.udemy.com/course/curso-aws-cloud-practitioner/?referralCode=61F5CF0DAD5C7243453F"}
 
 # Provedores, na ordem das abas. "soon" = aba "Em breve", sem cursos ainda.
 # Para lançar um provedor: troque "status" para "live" e adicione os cursos dele em COURSES com "provider" igual ao "id".
@@ -75,7 +77,7 @@ COURSES = [
         "tag": {"pt": "Ideal para começar", "en": "Best place to start"},
         "desc": {"pt": "Sua primeira certificação AWS: conceitos de nuvem, segurança, serviços principais, preços e suporte.",
                  "en": "Your first AWS certification: cloud concepts, security, core services, pricing, and support."},
-        "coupon": {"en": "AWSNOVFREE"},  # PT esgotou em 29/11/2026
+        "coupon": {},  # AWSNOVFREE expirou em 03/12/2026
         "url": {"pt": "https://www.udemy.com/course/simulados-aws-cloud-practitioner-clf-c02-atualizado/?referralCode=EC24E96FDD556E35A0CD",
                 "en": "https://www.udemy.com/course/aws-cloud-practitioner-practice-exams-clf-c02-updated/?referralCode=2849BD6DE0A1EBC83FCE"},
     },
@@ -85,7 +87,7 @@ COURSES = [
         "tag": {"pt": "Não exige programação", "en": "No coding required"},
         "desc": {"pt": "Fundamentos de IA e ML, IA generativa, agentes, Amazon Bedrock e IA responsável.",
                  "en": "AI and ML fundamentals, generative AI, agents, Amazon Bedrock, and responsible AI."},
-        "coupon": {"en": "AWSNOVFREE"},  # PT esgotou em 29/11/2026
+        "coupon": {},  # AWSNOVFREE expirou em 03/12/2026
         "url": {"pt": "https://www.udemy.com/course/simulados-aws-ai-practitioner-aif-c01-atualizado/?referralCode=81BEE17F71273E8EC291",
                 "en": "https://www.udemy.com/course/aws-ai-practitioner-practice-exams-aif-c01/?referralCode=43233F7D54E7BBA1B47E"},
     },
@@ -95,7 +97,7 @@ COURSES = [
         "tag": {"pt": "Para liderança e negócios", "en": "For business and leadership"},
         "desc": {"pt": "Estratégia de IA, valor para o negócio, governança e liderança de iniciativas de IA.",
                  "en": "AI strategy, business value, governance, and leading AI initiatives."},
-        "coupon": {"en": "AWSNOVFREE"},  # PT esgotou em 29/11/2026
+        "coupon": {},  # AWSNOVFREE expirou em 03/12/2026
         "url": {"pt": "https://www.udemy.com/course/simulados-aws-ai-business-strategist-aib-c01/?referralCode=FE9480FFEC3ACC4BABCC",
                 "en": "https://www.udemy.com/course/aws-ai-business-strategist-practice-exams-aib-c01/?referralCode=9FB0C7D2A84E522D44F3"},
     },
@@ -105,9 +107,9 @@ COURSES = [
         "tag": {"pt": "Atualizado para o SAA-C03", "en": "Updated for SAA-C03"},
         "desc": {"pt": "Arquiteturas seguras, resilientes, de alto desempenho e com custo otimizado na AWS.",
                  "en": "Secure, resilient, high-performing, and cost-optimized architectures on AWS."},
-        "coupon": {"en": "AWSNOVFREE"},  # PT esgotou em 29/11/2026
-        "url": {"pt": "https://www.udemy.com/course/simulados-aws-solutions-architect-associate-saa-c03/",
-                "en": "https://www.udemy.com/course/aws-solutions-architect-associate-practice-exams-saa-c03/"},
+        "coupon": {},  # AWSNOVFREE expirou em 03/12/2026
+        "url": {"pt": "https://www.udemy.com/course/simulados-aws-solutions-architect-associate-saa-c03/?referralCode=445FF407FA9693C075BF",
+                "en": "https://www.udemy.com/course/aws-solutions-architect-associate-practice-exams-saa-c03/?referralCode=991CDCBF48F2343FEAE3"},
     },
     {
         "id": "dva", "provider": "aws", "q": 65, "code": "DVA-C03", "name": "Developer", "full": "AWS Certified Developer - Associate",
@@ -116,7 +118,7 @@ COURSES = [
         "desc": {"pt": "Lambda, APIs, DynamoDB, CI/CD, segurança e IA para escrever e testar código na AWS.",
                  "en": "Lambda, APIs, DynamoDB, CI/CD, security, and AI to write and test code on AWS."},
         "coupon": {},  # cupom esgotou em 29/11/2026
-        "url": {"en": "https://www.udemy.com/course/aws-developer-associate-dva-c03-practice-exam/"},
+        "url": {"en": "https://www.udemy.com/course/aws-developer-associate-dva-c03-practice-exam/?referralCode=F8219D0B43A9F71EDA7D"},
     },
     {
         "id": "soa", "provider": "aws", "q": 65, "code": "SOA-C03", "name": "CloudOps Engineer", "full": "AWS Certified CloudOps Engineer - Associate",
@@ -124,8 +126,8 @@ COURSES = [
         "tag": {"pt": "Operações na nuvem", "en": "Cloud operations"},
         "desc": {"pt": "Monitoramento, confiabilidade, implantação, automação, segurança e redes na operação de workloads na AWS.",
                  "en": "Monitoring, reliability, deployment, automation, security, and networking for operating AWS workloads."},
-        "coupon": {"en": "AWSNOVFREE"},  # só em inglês por enquanto
-        "url": {"en": "https://www.udemy.com/course/aws-cloudops-engineer-associate-practice-exams-soa-c03/"},
+        "coupon": {},  # AWSNOVFREE expirou em 03/12/2026
+        "url": {"en": "https://www.udemy.com/course/aws-cloudops-engineer-associate-practice-exams-soa-c03/?referralCode=AFFFE1844667F67AFF31"},
     },
     {
         "id": "dea", "provider": "aws", "q": 65, "code": "DEA-C01", "name": "Data Engineer", "full": "AWS Certified Data Engineer - Associate",
@@ -133,8 +135,8 @@ COURSES = [
         "tag": {"pt": "Engenharia de dados", "en": "Data engineering"},
         "desc": {"pt": "Ingestão e transformação de dados, armazenamento, operações, segurança e governança de dados.",
                  "en": "Data ingestion and transformation, storage, operations, security, and data governance."},
-        "coupon": {"en": "AWSNOVFREE"},  # só em inglês por enquanto
-        "url": {"en": "https://www.udemy.com/course/aws-data-engineer-associate-exams-dea-c01/"},
+        "coupon": {},  # AWSNOVFREE expirou em 03/12/2026
+        "url": {"en": "https://www.udemy.com/course/aws-data-engineer-associate-exams-dea-c01/?referralCode=2BD5187F8E064CA6F1E3"},
     },
     {
         "id": "mla", "provider": "aws", "q": 65, "code": "MLA-C02", "name": "Machine Learning Engineer", "full": "AWS Certified Machine Learning Engineer - Associate",
@@ -142,7 +144,7 @@ COURSES = [
         "tag": {"pt": "Atualizado para o MLA-C02", "en": "Updated for MLA-C02"},
         "desc": {"pt": "Preparação de dados, modelos, implantação, MLOps e IA generativa com SageMaker AI e Amazon Bedrock.",
                  "en": "Data preparation, models, deployment, MLOps, and generative AI with SageMaker AI and Amazon Bedrock."},
-        "coupon": {"pt": "AWSNOVFREE", "en": "AWSNOVFREE"},  # cupom gratuito (deixe "" para tirar)
+        "coupon": {},  # AWSNOVFREE expirou em 03/12/2026
         "url": {"pt": "https://www.udemy.com/course/simulados-aws-machine-learning-engineer-mla-c02/?referralCode=425ACC388C26A359F7CD",
                 "en": "https://www.udemy.com/course/aws-machine-learning-engineer-practice-exams-mla-c02/?referralCode=CFB4C2B61A3481D5FB71"},
     },
@@ -152,8 +154,8 @@ COURSES = [
         "tag": {"pt": "IA generativa para desenvolvedores", "en": "Generative AI for developers"},
         "desc": {"pt": "Soluções de IA generativa em produção: modelos de fundação, RAG, agentes, segurança e governança.",
                  "en": "Generative AI solutions in production: foundation models, RAG, agents, security, and governance."},
-        "coupon": {"en": "AWSNOVFREE"},  # só em inglês por enquanto
-        "url": {"en": "https://www.udemy.com/course/aws-generative-ai-developer-pro-aip-c01-practice-exams/"},
+        "coupon": {},  # AWSNOVFREE expirou em 03/12/2026
+        "url": {"en": "https://www.udemy.com/course/aws-generative-ai-developer-pro-aip-c01-practice-exams/?referralCode=03F62D6B6133E1972CB5"},
     },
     {
         "id": "sap", "provider": "aws", "q": 75, "code": "SAP-C03", "name": "Solutions Architect Professional", "full": "AWS Certified Solutions Architect - Professional",
@@ -162,7 +164,7 @@ COURSES = [
         "desc": {"pt": "Arquitetura em várias contas e regiões, IA generativa, segurança, custo, resiliência e migração.",
                  "en": "Multi-account and multi-Region architecture, generative AI, security, cost, resilience, and migration."},
         "coupon": {},  # cupom esgotou em 29/11/2026
-        "url": {"en": "https://www.udemy.com/course/aws-solutions-architect-professional-sap-c03-practice-exam/"},
+        "url": {"en": "https://www.udemy.com/course/aws-solutions-architect-professional-sap-c03-practice-exam/?referralCode=771289752856D1C25004"},
     },
     {
         "id": "dop", "provider": "aws", "q": 75, "code": "DOP-C02", "name": "DevOps Engineer", "full": "AWS Certified DevOps Engineer - Professional",
@@ -170,8 +172,8 @@ COURSES = [
         "tag": {"pt": "CI/CD e automação", "en": "CI/CD and automation"},
         "desc": {"pt": "CI/CD, infraestrutura como código, monitoramento, resposta a incidentes e resiliência na AWS.",
                  "en": "CI/CD, infrastructure as code, monitoring, incident response, and resilience on AWS."},
-        "coupon": {"en": "AWSNOVFREE"},  # só em inglês por enquanto
-        "url": {"en": "https://www.udemy.com/course/aws-devops-engineer-professional-dop-c02-exams/"},
+        "coupon": {},  # AWSNOVFREE expirou em 03/12/2026
+        "url": {"en": "https://www.udemy.com/course/aws-devops-engineer-professional-dop-c02-exams/?referralCode=F68032583C901E6C8C48"},
     },
     {
         "id": "scs", "provider": "aws", "q": 65, "code": "SCS-C03", "name": "Security Specialty", "full": "AWS Certified Security - Specialty",
@@ -179,9 +181,9 @@ COURSES = [
         "tag": {"pt": "Segurança na AWS", "en": "Security on AWS"},
         "desc": {"pt": "IAM, KMS, proteção de dados, segurança de infraestrutura, detecção e resposta a incidentes.",
                  "en": "IAM, KMS, data protection, infrastructure security, detection, and incident response."},
-        "coupon": {"en": "AWSNOVFREE"},  # PT esgotou em 29/11/2026
-        "url": {"pt": "https://www.udemy.com/course/simulados-aws-certified-security-specialty-scs-c03/",
-                "en": "https://www.udemy.com/course/aws-certified-security-specialty-scs-c03-exams/"},
+        "coupon": {},  # AWSNOVFREE expirou em 03/12/2026
+        "url": {"pt": "https://www.udemy.com/course/simulados-aws-certified-security-specialty-scs-c03/?referralCode=006C4B60F96E8D9670BB",
+                "en": "https://www.udemy.com/course/aws-certified-security-specialty-scs-c03-exams/?referralCode=FB0A269DE5DE45278800"},
     },
     {
         "id": "az900", "provider": "azure", "q": 50, "code": "AZ-900", "name": "Azure Fundamentals", "full": "Microsoft Certified: Azure Fundamentals",
@@ -287,11 +289,12 @@ TEXT = {
             "h1": "Simulados e cursos em vídeo para certificações de <em>nuvem&nbsp;e&nbsp;IA</em>",
             "lede": "Simulados escritos a partir do guia oficial de cada exame, no formato e no tempo da prova, com todas as respostas comentadas. E cursos em vídeo, com aulas passo a passo.",
             "cta": "Escolher meu simulado",
-            "stat_labels": ("certificações", "simulados completos", "questões comentadas"), "thousands": ".",
+            "stat_labels": ("certificações cobertas", "simulados completos", "questões comentadas"), "thousands": ".",
             "vid_kicker": "Cursos em vídeo", "vid_soon": "Em breve", "vid_new": "Novo",
             "vid_h2": "Aulas passo a passo, em português",
             "vid_p": "O primeiro é o AWS Cloud Practitioner (CLF-C02), para quem está começando na nuvem: conceitos, segurança, serviços principais, preços e suporte, explicados do zero.",
             "vid_btn_exam": "Ver o simulado do {code}", "vid_follow": "Seguir no LinkedIn", "vid_btn_live": "Ver o curso na Udemy",
+            "vid_p_live": "O primeiro é o AWS Cloud Practitioner (CLF-C02), do zero: conceitos, segurança, serviços principais, preços e suporte, com testes em cada seção e um simulado final.",
             "courses_kicker": "Simulados na Udemy",
             "courses_h2": "Escolha sua certificação",
             "tabs_label": "Escolha o provedor de nuvem",
@@ -301,7 +304,7 @@ TEXT = {
             "soon_btn": "Seguir no LinkedIn",
             "courses_note": "Os cursos com botão PT / EN têm versão nos dois idiomas. Os demais estão em inglês.",
             "course_lang_label": "Idioma do simulado",
-            "btn_by_lang": {"pt": "Ver simulado na Udemy", "en": "Ver simulado em inglês na Udemy"},
+            "btn_by_lang": {"pt": "Ver simulado na Udemy", "en": "Ver na Udemy (em inglês)"},
             "aria_by_lang": {"pt": "Abrir o simulado {code} {name} em português na Udemy", "en": "Abrir o simulado {code} {name} em inglês na Udemy"},
             "meta": "5 simulados · {q} questões cada", "meta_only": {"en": " · em inglês"},
             "benefits_h2": "O que você encontra em cada simulado",
@@ -386,11 +389,12 @@ TEXT = {
             "h1": "Practice exams and video courses for <em>cloud and AI</em> certifications",
             "lede": "Practice exams written from each official exam guide, in the real exam's format and timing, with every answer explained. Plus video courses with step-by-step lessons.",
             "cta": "Choose my practice exam",
-            "stat_labels": ("certifications", "full practice exams", "explained questions"), "thousands": ",",
+            "stat_labels": ("certifications covered", "full practice exams", "explained questions"), "thousands": ",",
             "vid_kicker": "Video courses", "vid_soon": "Coming soon", "vid_new": "New",
             "vid_h2": "Step-by-step lessons, in Portuguese",
             "vid_p": "The first one is AWS Cloud Practitioner (CLF-C02), for anyone starting out in the cloud: concepts, security, core services, pricing, and support, explained from scratch.",
             "vid_btn_exam": "See the {code} practice exams", "vid_follow": "Follow on LinkedIn", "vid_btn_live": "View the course on Udemy",
+            "vid_p_live": "The first one is AWS Cloud Practitioner (CLF-C02), in Portuguese and from scratch: concepts, security, core services, pricing, and support, with quizzes in every section and a final practice exam.",
             "courses_kicker": "Practice exams on Udemy",
             "courses_h2": "Choose your certification",
             "tabs_label": "Choose the cloud provider",
@@ -400,7 +404,7 @@ TEXT = {
             "soon_btn": "Follow on LinkedIn",
             "courses_note": "Courses with a PT / EN switch come in both languages. The others are in English.",
             "course_lang_label": "Practice exam language",
-            "btn_by_lang": {"en": "View practice exams on Udemy", "pt": "View the Portuguese version on Udemy"},
+            "btn_by_lang": {"en": "View practice exams on Udemy", "pt": "View on Udemy (Portuguese)"},
             "aria_by_lang": {"en": "Open the {code} {name} practice exams in English on Udemy", "pt": "Open the {code} {name} practice exams in Portuguese on Udemy"},
             "meta": "5 exams · {q} questions each", "meta_only": {"pt": " · in Portuguese"},
             "benefits_h2": "What you get in every practice exam",
@@ -669,7 +673,7 @@ def footer(page, lang):
   <footer>
     <nav class="social" aria-label="Links">{links}</nav>
     <p>{e(t["disclaimer"])}</p>
-    <p>&copy; 2026 {PROFILE["name"]}</p>
+    <p>&copy; <span data-year>{datetime.date.today().year}</span> {PROFILE["name"]}</p>
   </footer>
 
   <script src="{p}site.js?v={VERSION}" defer></script>
@@ -751,10 +755,10 @@ def course_card(c, lang, p, i):
         f'<button type="button" data-set="{l}" lang="{"pt-BR" if l == "pt" else "en"}" aria-pressed="{"true" if l == lang else "false"}">{l.upper()}</button>'
         for l in ("pt", "en")) if both else ""
     return f'''
-          <li class="card c-{c["id"]} lv-{c["level"]["en"].lower()}"{" " + data if data else ""}>
+          <li class="card c-{c["id"]} lv-{c["level"]["en"].lower()}" id="c-{c["id"]}"{" " + data if data else ""}>
             <div class="card-media"><img src="{p}img/{c["id"]}-{el}.webp?v={VERSION}" width="750" height="422" {loading} decoding="async" alt="{alt}"></div>
             <div class="card-body">
-              <div class="card-meta"><span class="code">{c["code"]}</span><span class="level">{c["level"][lang]}</span></div>
+              <div class="card-meta"><img class="card-badge" src="{p}img/badge-{c["id"]}.webp?v={VERSION}" width="240" height="240" alt="" loading="lazy"><span class="code">{c["code"]}</span><span class="level">{c["level"][lang]}</span></div>
               <h4><a href="{e(course_link(c, el))}" target="_blank" rel="noopener" aria-label="{e(h["aria_by_lang"][el].format(code=c["code"], name=c["name"]))}">{c["name"]}</a></h4>
               <p class="tag">{e(c["tag"][lang])}</p>
               <p class="desc">{e(c["desc"][lang])}</p>
@@ -783,7 +787,7 @@ def providers_html(lang, p):
             panels.append(f'''
       <div class="ppanel" id="{pid}" role="tabpanel" aria-labelledby="tab-{pid}">
         <div class="phead"><h3>{e(pr["h3"][lang])}</h3><p>{e(count)} · {e(pr["blurb"][lang])}</p>
-          <ul class="pbadges" aria-hidden="true">{"".join(f'<li><img src="{p}img/badge-{c["id"]}.webp?v={VERSION}" width="240" height="240" alt="" loading="lazy"><span>{c["code"]}</span></li>' for c in cs)}</ul></div>
+          <ul class="pbadges" aria-hidden="true">{"".join(f'<li><a href="#c-{c["id"]}" tabindex="-1"><img src="{p}img/badge-{c["id"]}.webp?v={VERSION}" width="240" height="240" alt="" loading="lazy"><span>{c["code"]}</span></a></li>' for c in cs)}</ul></div>
         <ul class="grid">{cards}
         </ul>
       </div>''')
@@ -809,23 +813,26 @@ def videos_html(lang, p):
     h = TEXT[lang]["home"]
     c = next(x for x in COURSES if x["id"] == VIDEO["course"])
     live = VIDEO["status"] == "live" and VIDEO["url"]
+    code = c["code"].replace("-", "\u2011")   # hífen que não quebra (CLF‑C02 não se parte no celular)
+    exam = f'<li><a class="pill-link" href="{e(course_link(c, eff_lang(c, lang)))}" target="_blank" rel="noopener">{svg(ICONS[0])}{e(h["vid_btn_exam"].format(code=code))}</a></li>'
     if live:
         tag = h["vid_new"]
-        links = f'<li><a class="cta" href="{e(VIDEO["url"])}" target="_blank" rel="noopener">{e(h["vid_btn_live"])} {ARROW_OUT}</a></li>'
+        links = f'<li><a class="cta" href="{e(VIDEO["url"])}" target="_blank" rel="noopener">{e(h["vid_btn_live"])} {ARROW_OUT}</a></li>' + exam
     else:
         tag = h["vid_soon"]
-        links = (f'<li><a class="pill-link" href="{e(course_link(c, eff_lang(c, lang)))}" target="_blank" rel="noopener">{svg(ICONS[0])}{e(h["vid_btn_exam"].format(code=c["code"]))}</a></li>'
-                 f'<li><a class="pill-link" href="{PROFILE["linkedin"]}" target="_blank" rel="noopener">{svg(LINK_ICONS["linkedin"])}{e(h["vid_follow"])}</a></li>')
+        links = exam + f'<li><a class="pill-link" href="{PROFILE["linkedin"]}" target="_blank" rel="noopener">{svg(LINK_ICONS["linkedin"])}{e(h["vid_follow"])}</a></li>'
+    # com o curso publicado, a "tela" de vídeo também abre o curso (só para mouse e toque; o teclado usa o botão)
+    media_tag, media_attrs = ("a", f' href="{e(VIDEO["url"])}" target="_blank" rel="noopener" tabindex="-1"') if live else ("div", "")
     return f'''
     <section class="videos" id="cursos-em-video" aria-labelledby="videos-h">
-      <div class="vid-media" aria-hidden="true">
+      <{media_tag} class="vid-media" aria-hidden="true"{media_attrs}>
         <img class="vid-badge" src="{p}img/badge-{c["id"]}.webp?v={VERSION}" width="240" height="240" alt="" loading="lazy">
-        <span class="vid-play"></span><span class="vid-bar"><i></i></span><span class="vid-time">05:12</span>
-      </div>
+        <span class="vid-play"></span><span class="vid-bar"><i></i></span><span class="vid-time">{e(VIDEO.get("length", "05:12")) if live else "05:12"}</span>
+      </{media_tag}>
       <div class="vid-body">
         <p class="kicker">{e(h["vid_kicker"])} <span class="vid-tag">{e(tag)}</span></p>
         <h2 id="videos-h">{e(h["vid_h2"])}</h2>
-        <p class="vid-p">{e(h["vid_p"])}</p>
+        <p class="vid-p">{e(h["vid_p_live"] if live else h["vid_p"])}</p>
         <ul class="follow">{links}</ul>
       </div>
     </section>'''

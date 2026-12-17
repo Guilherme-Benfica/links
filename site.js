@@ -107,3 +107,7 @@
     try { localStorage.setItem(key, '1'); } catch (e) {}
   });
 })();
+(function () {
+  var y = String(new Date().getFullYear());
+  document.querySelectorAll('[data-year]').forEach(function (el) { el.textContent = y; });
+})();
