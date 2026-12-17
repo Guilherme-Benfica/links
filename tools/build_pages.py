@@ -15,7 +15,7 @@ import pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = "https://guilherme-benfica.github.io/links/"
-VERSION = "17"  # aumente quando mudar style.css, site.js ou as imagens (evita cache antigo)
+VERSION = "18"  # aumente quando mudar style.css, site.js ou as imagens (evita cache antigo)
 
 PROFILE = {
     "name": "Guilherme Benfica",
@@ -48,10 +48,10 @@ PODCAST_EPS = ["EC2", "S3", "Lambda", "RDS", "IAM", "VPC", "DynamoDB", "CloudWat
 # Provedores, na ordem das abas. "soon" = aba "Em breve", sem cursos ainda.
 # Para lançar um provedor: troque "status" para "live" e adicione os cursos dele em COURSES com "provider" igual ao "id".
 PROVIDERS = [
-    {"id": "aws", "name": "AWS", "status": "live",
+    {"id": "aws", "name": "AWS", "status": "live", "tab_badge": "saa",
      "h3": {"pt": "Simulados AWS", "en": "AWS practice exams"},
      "blurb": {"pt": "Do Cloud Practitioner ao Security Specialty", "en": "From Cloud Practitioner to Security Specialty"}},
-    {"id": "azure", "name": "Microsoft Azure", "status": "live",
+    {"id": "azure", "name": "Microsoft Azure", "status": "live", "tab_badge": "az900",
      "h3": {"pt": "Simulados Microsoft Azure", "en": "Microsoft Azure practice exams"},
      "blurb": {"pt": "Fundamentos de nuvem e de IA", "en": "Cloud and AI fundamentals"}},
     {"id": "gcp", "name": "Google Cloud", "status": "soon",
@@ -203,13 +203,15 @@ COURSES = [
 
 # Artigos, do mais novo para o mais antigo. "platform": builder (AWS Community) ou medium.
 # "lang" = idioma do artigo. "topic" define o ícone e a cor do card: ai, agents, hands, cert, azure.
+# "cover" = capa do artigo em img/ (960x540, sem foto pessoal); sem "cover", o card mostra o ícone do tema.
+# O primeiro da lista aparece em destaque na página de artigos.
 PLATFORMS = {
     "builder": {"name": "AWS Community", "read": {"pt": "Ler na AWS Community", "en": "Read on AWS Community"}},
     "medium": {"name": "Medium", "read": {"pt": "Ler no Medium", "en": "Read on Medium"}},
 }
 ARTICLES = [
     {
-        "id": "ergo", "platform": "builder", "lang": "en", "topic": "ai",
+        "id": "ergo", "platform": "builder", "lang": "en", "topic": "ai", "cover": "art-ergo.webp",
         "title": "Amazon Ergo vs Claude, GPT, Gemini and Kimi: what the numbers really say",
         "tag": {"pt": "IA generativa", "en": "Generative AI"},
         "summary": {"pt": "Análise com fontes do Amazon Ergo: velocidade, preço no Amazon Bedrock, benchmarks contra Claude, GPT, Gemini e Kimi, como chamar o modelo e a licença.",
@@ -217,7 +219,7 @@ ARTICLES = [
         "url": "https://builder.aws.com/content/3MwARZ18VYTO0Gr7YCdkxMjBG1U/amazon-ergo-vs-claude-gpt-gemini-and-kimi-what-the-numbers-really-say",
     },
     {
-        "id": "study", "platform": "builder", "lang": "en", "topic": "cert",
+        "id": "study", "platform": "builder", "lang": "en", "topic": "cert", "cover": "art-study.webp",
         "title": "AWS Certifications 2026–2027: A Study Method and Free Practice Exams",
         "tag": {"pt": "Certificações", "en": "Certifications"},
         "summary": {"pt": "O que mudou nas certificações AWS em 2026, o que vem em 2027, um método simples de estudo com simulados e dicas que pouca gente usa.",
@@ -225,7 +227,7 @@ ARTICLES = [
         "url": "https://builder.aws.com/content/3MYTBjCADfOlbETahZpdt7guTLN/aws-certifications-2026-2027-a-study-method-and-free-practice-exams",
     },
     {
-        "id": "emulator", "platform": "builder", "lang": "en", "topic": "hands",
+        "id": "emulator", "platform": "builder", "lang": "en", "topic": "hands", "cover": "art-emulator.webp",
         "title": "AWS Emulator in practice: test AWS on your machine, with no account and no cost",
         "tag": {"pt": "Mão na massa", "en": "Hands-on"},
         "summary": {"pt": "Passo a passo para instalar o AWS Emulator, apontar a AWS CLI e um app Python para ele, criar recursos de S3 e DynamoDB, testar com pytest e rodar no GitHub Actions.",
@@ -233,7 +235,7 @@ ARTICLES = [
         "url": "https://builder.aws.com/content/3M3qSo4KH3KNMJdJ6SExYVuylnA/aws-emulator-in-practice-test-aws-on-your-machine-with-no-account-and-no-cost",
     },
     {
-        "id": "mcp", "platform": "medium", "lang": "pt", "topic": "azure",
+        "id": "mcp", "platform": "medium", "lang": "pt", "topic": "azure", "cover": "art-mcp.webp",
         "title": "Agentes de IA com MCP, .NET e Azure",
         "tag": {"pt": "Azure · .NET", "en": "Azure · .NET"},
         "summary": {"pt": "Como expor regras de negócio como ferramentas para agentes de IA com o SDK oficial do MCP para C#, publicar no Azure Container Apps e consumir com um agente .NET e o Azure OpenAI.",
@@ -241,7 +243,7 @@ ARTICLES = [
         "url": "https://medium.com/@guilherme.benfica/agentes-de-ia-com-mcp-net-e-azure-a4c415f483be",
     },
     {
-        "id": "wa-agent", "platform": "builder", "lang": "en", "topic": "agents",
+        "id": "wa-agent", "platform": "builder", "lang": "en", "topic": "agents", "cover": "art-wa-agent.webp",
         "title": "AWS Well-Architected Agent: Your Next Architecture Review Is an AI Agent (Hands-On Guide)",
         "tag": {"pt": "Agentes de IA", "en": "AI agents"},
         "summary": {"pt": "O que faz o AWS Well-Architected Agent, em prévia, que revisa contas e código de Terraform, CloudFormation e CDK, e como configurá-lo pela CLI para revisar antes do deploy.",
@@ -249,7 +251,7 @@ ARTICLES = [
         "url": "https://builder.aws.com/content/3L9VEo5WiXjgSS4VCus0g8SjBXJ/aws-well-architected-agent-your-next-architecture-review-is-an-ai-agent-hands-on-guide",
     },
     {
-        "id": "first-cert", "platform": "builder", "lang": "en", "topic": "cert",
+        "id": "first-cert", "platform": "builder", "lang": "en", "topic": "cert", "cover": "art-first-cert.webp",
         "title": "Which AWS Certification Should You Take First? CLF-C02, AIF-C01, AIB-C01 or MLA-C02",
         "tag": {"pt": "Certificações", "en": "Certifications"},
         "summary": {"pt": "Compara quatro portas de entrada na AWS e o que cada prova cobra, para você escolher a primeira certificação pelo seu objetivo e pela sua experiência.",
@@ -257,7 +259,7 @@ ARTICLES = [
         "url": "https://builder.aws.com/content/3KtIdt14MsmiVS2TASQkIYxLCn6/which-aws-certification-should-you-take-first-clf-c02-aif-c01-aib-c01-or-mla-c02",
     },
 ]
-HOME_ARTICLES = ["mcp", "ergo", "emulator", "wa-agent", "study", "first-cert"]  # ordem do carrossel da página inicial
+HOME_ARTICLES = ["ergo", "mcp", "emulator", "study", "wa-agent", "first-cert"]  # ordem do carrossel da página inicial
 
 TEXT = {
     "pt": {
@@ -669,16 +671,23 @@ def listen_row(lang, p):
         </div>'''
 
 
-def art_card(a, lang, heading="h3"):
+def art_thumb(a, p, cls="art-thumb"):
+    plat = PLATFORMS[a["platform"]]
+    if a.get("cover"):
+        return f'<div class="{cls} has-cover" aria-hidden="true"><img class="art-cover" src="{p}img/{a["cover"]}?v={VERSION}" width="960" height="540" loading="lazy" decoding="async" alt=""><span class="art-plat">{plat["name"]}</span></div>'
+    return f'<div class="{cls}" aria-hidden="true">{svg(TOPIC_ICONS[a["topic"]], "art-ico")}<span class="art-plat">{plat["name"]}</span></div>'
+
+
+def art_card(a, lang, heading="h3", p=""):
     t = TEXT[lang]
     plat = PLATFORMS[a["platform"]]
     hl = "pt-BR" if a["lang"] == "pt" else "en"
     aria = t["art_aria"].format(title=a["title"], platform=plat["name"])
     return f'''
         <li class="art t-{a["topic"]}">
-          <div class="art-thumb" aria-hidden="true">{svg(TOPIC_ICONS[a["topic"]], "art-ico")}<span class="art-plat">{plat["name"]}</span></div>
+          {art_thumb(a, p)}
           <div class="art-body">
-            <p class="art-meta"><span class="art-tag">{e(a["tag"][lang])}</span><span class="art-lang">{e(t["art_lang"][a["lang"]])}</span></p>
+            <p class="art-meta"><span class="art-tag">{e(a["tag"][lang])}</span>{f'<span class="art-lang">{plat["name"]}</span>' if a.get("cover") else ""}<span class="art-lang">{e(t["art_lang"][a["lang"]])}</span></p>
             <{heading}><a href="{e(a["url"])}" target="_blank" rel="noopener" lang="{hl}" aria-label="{e(aria)}">{e(a["title"])}</a></{heading}>
             <p class="art-sum">{e(a["summary"][lang])}</p>
             <span class="art-read" aria-hidden="true">{e(plat["read"][lang])} {ARROW_OUT}</span>
@@ -750,12 +759,13 @@ def providers_html(lang, p):
             cs = [c for c in COURSES if c["provider"] == pid]
             n = len(cs)
             count = h["count"][0 if n == 1 else 1].format(n=n)
-            tabs.append(f'<button type="button" role="tab" id="tab-{pid}" aria-controls="{pid}" aria-selected="{"true" if k == 0 else "false"}">{e(pr["name"])}<span class="n">{n}</span></button>')
+            tabs.append(f'<button type="button" role="tab" id="tab-{pid}" aria-controls="{pid}" aria-selected="{"true" if k == 0 else "false"}"><img class="tab-badge" src="{p}img/badge-{pr["tab_badge"]}.webp?v={VERSION}" width="240" height="240" alt="">{e(pr["name"])}<span class="n">{n}</span></button>')
             cards = "".join(course_card(c, lang, p, i + j) for j, c in enumerate(cs))
             i += n
             panels.append(f'''
       <div class="ppanel" id="{pid}" role="tabpanel" aria-labelledby="tab-{pid}">
-        <div class="phead"><h3>{e(pr["h3"][lang])}</h3><p>{e(count)} · {e(pr["blurb"][lang])}</p></div>
+        <div class="phead"><h3>{e(pr["h3"][lang])}</h3><p>{e(count)} · {e(pr["blurb"][lang])}</p>
+          <ul class="pbadges" aria-hidden="true">{"".join(f'<li><img src="{p}img/badge-{c["id"]}.webp?v={VERSION}" width="240" height="240" alt="" loading="lazy"><span>{c["code"]}</span></li>' for c in cs)}</ul></div>
         <ul class="grid">{cards}
         </ul>
       </div>''')
@@ -805,7 +815,7 @@ def home(lang):
     badges = "".join(f'<li><img src="{p}img/badge-{c["id"]}.webp?v={VERSION}" width="240" height="240" alt="" loading="lazy"></li>' for c in courses)
     benefits = "".join(f'''
         <li>{svg(ICONS[i], "ico")}<h3>{e(bh)}</h3><p>{e(bd)}</p></li>''' for i, (bh, bd) in enumerate(h["benefits"]))
-    arts = "".join(art_card(next(a for a in ARTICLES if a["id"] == k), lang) for k in HOME_ARTICLES)
+    arts = "".join(art_card(next(a for a in ARTICLES if a["id"] == k), lang, p=p) for k in HOME_ARTICLES)
     faq = "".join(f'''
         <details><summary>{e(q)}</summary><p>{e(a)}</p></details>''' for q, a in faq_list(h))
     author_links = "".join(f'<li><a class="pill-link" href="{PROFILE[k]}" target="_blank" rel="noopener">{svg(LINK_ICONS[k])}{e(label)}</a></li>' for k, label in h["author_links"])
@@ -889,7 +899,21 @@ def articles(lang):
     path = PAGES["articles"][lang]
     url = SITE + path
     follow = "".join(f'<li><a class="pill-link" href="{PROFILE[k]}" target="_blank" rel="noopener">{svg(LINK_ICONS[k])}{e(label)}</a></li>' for k, label in a["follow"])
-    cards = "".join(art_card(x, lang) for x in ARTICLES)
+    p = prefix(path)
+    feat = ARTICLES[0]
+    fplat = PLATFORMS[feat["platform"]]
+    fhl = "pt-BR" if feat["lang"] == "pt" else "en"
+    featured = f'''
+    <article class="art art-feature t-{feat["topic"]}">
+      {art_thumb(feat, p, "art-thumb art-feature-media")}
+      <div class="art-body">
+        <p class="art-meta"><span class="art-tag">{e(feat["tag"][lang])}</span><span class="art-lang">{fplat["name"]}</span><span class="art-lang">{e(t["art_lang"][feat["lang"]])}</span></p>
+        <h2 class="art-feature-h"><a href="{e(feat["url"])}" target="_blank" rel="noopener" lang="{fhl}" aria-label="{e(t["art_aria"].format(title=feat["title"], platform=fplat["name"]))}">{e(feat["title"])}</a></h2>
+        <p class="art-sum">{e(feat["summary"][lang])}</p>
+        <span class="art-read" aria-hidden="true">{e(fplat["read"][lang])} {ARROW_OUT}</span>
+      </div>
+    </article>'''
+    cards = "".join(art_card(x, lang, p=p) for x in ARTICLES[1:])
     ld = [
         {"@type": "CollectionPage", "@id": url, "url": url, "name": a["title"], "description": a["description"],
          "inLanguage": t["html_lang"], "author": {"@id": SITE + "#guilherme"}, "primaryImageOfPage": SITE + "img/" + OG_IMAGE["articles"][lang],
@@ -909,7 +933,7 @@ def articles(lang):
       <ul class="follow">{follow}</ul>
     </section>
 
-    <section class="articles" aria-labelledby="all-h">
+    <section class="articles" aria-labelledby="all-h">{featured}
       <h2 id="all-h" class="sr-only">{e(a["list_h2"])}</h2>
       <ul class="arts">{cards}
       </ul>
