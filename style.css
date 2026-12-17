@@ -213,6 +213,9 @@ a.vid-media:hover .vid-play { transform: scale(1.08); }
 .vid-tag { font-size: 12px; letter-spacing: 0.06em; padding: 3px 10px; border-radius: 999px; color: var(--ink-on-gold); background: linear-gradient(90deg, #ffb21f, #ff6a3d); }
 .videos h2 { font-size: clamp(26px, 3.4vw, 34px); }
 .vid-p { margin-top: 10px; color: var(--muted); max-width: 62ch; }
+.vid-facts { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 14px; }
+.vid-facts li { display: inline-flex; align-items: center; gap: 7px; font-size: 14.5px; font-weight: 600; color: var(--ink); }
+.vid-facts svg { width: 17px; height: 17px; stroke-width: 2.2; color: var(--gold); flex: none; }
 .videos .follow { margin-top: 18px; }
 .videos .cta { margin-top: 0; }
 @media (max-width: 420px) {

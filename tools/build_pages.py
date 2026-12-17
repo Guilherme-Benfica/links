@@ -295,9 +295,11 @@ TEXT = {
             "vid_kicker": "Cursos em vídeo", "vid_soon": "Em breve", "vid_new": "Novo",
             "vid_h2": "Aulas passo a passo, em português",
             "vid_p": "O primeiro é o AWS Cloud Practitioner (CLF-C02), para quem está começando na nuvem: conceitos, segurança, serviços principais, preços e suporte, explicados do zero.",
-            "vid_btn_exam": "Ver o simulado do {code}", "vid_follow": "Seguir no LinkedIn", "vid_btn_live": "Ver o curso na Udemy",
-            "vid_p_live": "O primeiro é o AWS Cloud Practitioner (CLF-C02), do zero: conceitos, segurança, serviços principais, preços e suporte, em 5h21 de aulas, com testes em cada seção e um simulado final.",
-            "vid_note": "Veja uma aula: A grade do curso · 2\u00a0min", "vid_play": "Assistir à aula A grade do curso", "vid_aria": "Aula A grade do curso, do curso AWS Cloud Practitioner",
+            "vid_btn_exam": "Ver o simulado do {code}", "vid_follow": "Seguir no LinkedIn", "vid_btn_live": "Começar o curso",
+            "vid_kicker_live": "Curso em vídeo", "vid_h2_live": "Do zero à sua primeira certificação AWS",
+            "vid_facts": ("5h21 de aulas", "Teste em cada seção", "Simulado final de 65 questões"),
+            "vid_p_live": "O curso completo do AWS Cloud Practitioner (CLF-C02), ensinado por um AWS Golden Jacket. Direto ao ponto, construído sobre o guia oficial do exame e pensado para quem está começando.",
+            "vid_note": "Aula grátis: A grade do curso · 2\u00a0min", "vid_play": "Assistir à aula A grade do curso", "vid_aria": "Aula A grade do curso, do curso AWS Cloud Practitioner",
             "courses_kicker": "Simulados na Udemy",
             "courses_h2": "Escolha sua certificação",
             "tabs_label": "Escolha o provedor de nuvem",
@@ -396,9 +398,11 @@ TEXT = {
             "vid_kicker": "Video courses", "vid_soon": "Coming soon", "vid_new": "New",
             "vid_h2": "Step-by-step lessons, in Portuguese",
             "vid_p": "The first one is AWS Cloud Practitioner (CLF-C02), for anyone starting out in the cloud: concepts, security, core services, pricing, and support, explained from scratch.",
-            "vid_btn_exam": "See the {code} practice exams", "vid_follow": "Follow on LinkedIn", "vid_btn_live": "View the course on Udemy",
-            "vid_p_live": "The first one is AWS Cloud Practitioner (CLF-C02), in Portuguese and from scratch: concepts, security, core services, pricing, and support, in 5h 21min of lessons, with quizzes in every section and a final practice exam.",
-            "vid_note": "Watch a lesson (in Portuguese): the course roadmap · 2\u00a0min", "vid_play": "Play the course roadmap lesson", "vid_aria": "Lesson from the AWS Cloud Practitioner course, in Portuguese: the course roadmap",
+            "vid_btn_exam": "See the {code} practice exams", "vid_follow": "Follow on LinkedIn", "vid_btn_live": "Start the course",
+            "vid_kicker_live": "Video course · in Portuguese", "vid_h2_live": "From zero to your first AWS certification",
+            "vid_facts": ("5h 21min of lessons", "A quiz in every section", "Final 65-question practice exam"),
+            "vid_p_live": "The complete AWS Cloud Practitioner (CLF-C02) course, in Portuguese, taught by an AWS Golden Jacket. Straight to the point, built on the official exam guide, and designed for cloud beginners.",
+            "vid_note": "Free lesson (in Portuguese): the course roadmap · 2\u00a0min", "vid_play": "Play the course roadmap lesson", "vid_aria": "Lesson from the AWS Cloud Practitioner course, in Portuguese: the course roadmap",
             "courses_kicker": "Practice exams on Udemy",
             "courses_h2": "Choose your certification",
             "tabs_label": "Choose the cloud provider",
@@ -825,6 +829,8 @@ def videos_html(lang, p):
     else:
         tag = h["vid_soon"]
         links = exam + f'<li><a class="pill-link" href="{PROFILE["linkedin"]}" target="_blank" rel="noopener">{svg(LINK_ICONS["linkedin"])}{e(h["vid_follow"])}</a></li>'
+    fact_icons = (ICONS[2], ICONS[0], ICONS[3])   # relógio, check, grade
+    facts = ('<ul class="vid-facts">' + "".join(f'<li>{svg(fact_icons[i % 3])}{e(t)}</li>' for i, t in enumerate(h["vid_facts"])) + '</ul>') if live else ""
     les = VIDEO.get("lesson") if live else None
     if les:
         # aula de verdade: só baixa quando a pessoa aperta o play (preload none), com a capa do curso por cima
@@ -847,9 +853,9 @@ def videos_html(lang, p):
     <section class="videos" id="cursos-em-video" aria-labelledby="videos-h">
       {media}
       <div class="vid-body">
-        <p class="kicker">{e(h["vid_kicker"])} <span class="vid-tag">{e(tag)}</span></p>
-        <h2 id="videos-h">{e(h["vid_h2"])}</h2>
-        <p class="vid-p">{e(h["vid_p_live"] if live else h["vid_p"])}</p>
+        <p class="kicker">{e(h["vid_kicker_live"] if live else h["vid_kicker"])} <span class="vid-tag">{e(tag)}</span></p>
+        <h2 id="videos-h">{e(h["vid_h2_live"] if live else h["vid_h2"])}</h2>
+        <p class="vid-p">{e(h["vid_p_live"] if live else h["vid_p"])}</p>{facts}
         <ul class="follow">{links}</ul>
       </div>
     </section>'''
