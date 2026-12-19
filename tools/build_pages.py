@@ -47,8 +47,9 @@ OG_IMAGE = {
 GOOGLE_SITE_VERIFICATION = ""
 
 # Cursos em vídeo (seção logo abaixo do topo da página inicial).
-# "soon" mostra "Em breve" com o link do simulado do mesmo exame. Ao publicar: "status": "live" e "url" com o link da Udemy.
-VIDEO = {"status": "live", "course": "clf", "length": "5h21",
+# "soon" mostra só "Em breve", sem citar o curso (nem selo, nem link, nem aula). "live" mostra o curso abaixo, com a aula de amostra.
+# Os dados do curso continuam aqui: para religar, é só voltar "status" para "live".
+VIDEO = {"status": "soon", "course": "clf", "length": "5h21",
          # aula de amostra tocada no site (capa como imagem inicial; legenda em português)
          "lesson": {"src": "media/aula-a-grade-do-curso.mp4", "vtt": "media/aula-a-grade-do-curso.vtt", "poster": "img/capa-curso-clf.webp"},
          "url": "https://www.udemy.com/course/curso-aws-cloud-practitioner/?referralCode=61F5CF0DAD5C7243453F"}
@@ -293,8 +294,8 @@ TEXT = {
             "cta": "Escolher meu simulado",
             "stat_labels": ("certificações cobertas", "simulados completos", "questões comentadas"), "thousands": ".",
             "vid_kicker": "Cursos em vídeo", "vid_soon": "Em breve", "vid_new": "Novo",
-            "vid_h2": "Aulas passo a passo, em português",
-            "vid_p": "O primeiro é o AWS Cloud Practitioner (CLF-C02), para quem está começando na nuvem: conceitos, segurança, serviços principais, preços e suporte, explicados do zero.",
+            "vid_h2": "Aulas passo a passo para a sua certificação",
+            "vid_p": "Os cursos em vídeo para certificações de nuvem e IA estão chegando. Siga no LinkedIn para acompanhar as novidades.",
             "vid_btn_exam": "Ver o simulado do {code}", "vid_follow": "Seguir no LinkedIn", "vid_btn_live": "Começar o curso",
             "vid_kicker_live": "Curso em vídeo", "vid_h2_live": "Do zero à sua primeira certificação AWS",
             "vid_facts": ("5h21 de aulas", "Teste em cada seção", "Simulado final de 65 questões"),
@@ -334,7 +335,7 @@ TEXT = {
             "lang_all": "Sim. Todos os cursos têm uma versão em português e outra em inglês, com as mesmas questões e explicações. É só escolher PT ou EN no card.",
             "lang_some": "Depende do curso. {both} têm uma versão em português e outra em inglês, com as mesmas questões e explicações: é só escolher PT ou EN no card. {only} estão disponíveis em inglês.",
             "and": " e ",
-            "video_soon": "Sim. O primeiro é o AWS Cloud Practitioner (CLF-C02), em português, com aulas passo a passo para quem está começando. Quando ele for publicado, o link aparece aqui no site.",
+            "video_soon": "Sim, estão chegando, com aulas passo a passo. Assim que estiverem disponíveis, o link aparece aqui no site.",
             "video_live": "Sim. O primeiro é o AWS Cloud Practitioner (CLF-C02), em português, com aulas passo a passo para quem está começando. O link está na seção Cursos em vídeo, no topo da página.",
             "faq": [
                 ("Os simulados são em português?", "{lang_answer}"),
@@ -396,8 +397,8 @@ TEXT = {
             "cta": "Choose my practice exam",
             "stat_labels": ("certifications covered", "full practice exams", "explained questions"), "thousands": ",",
             "vid_kicker": "Video courses", "vid_soon": "Coming soon", "vid_new": "New",
-            "vid_h2": "Step-by-step lessons, in Portuguese",
-            "vid_p": "The first one is AWS Cloud Practitioner (CLF-C02), for anyone starting out in the cloud: concepts, security, core services, pricing, and support, explained from scratch.",
+            "vid_h2": "Step-by-step lessons for your certification",
+            "vid_p": "Video courses for cloud and AI certifications are coming soon. Follow me on LinkedIn to keep up with the news.",
             "vid_btn_exam": "See the {code} practice exams", "vid_follow": "Follow on LinkedIn", "vid_btn_live": "Start the course",
             "vid_kicker_live": "Video course · in Portuguese", "vid_h2_live": "From zero to your first AWS certification",
             "vid_facts": ("5h 21min of lessons", "A quiz in every section", "Final 65-question practice exam"),
@@ -437,7 +438,7 @@ TEXT = {
             "lang_all": "Yes. Every course has an English and a Portuguese version, with the same questions and explanations. Just pick PT or EN on the card.",
             "lang_some": "It depends on the course. {both} come in English and Portuguese, with the same questions and explanations: just pick PT or EN on the card. {only} are available in English.",
             "and": ", and ",
-            "video_soon": "Yes. The first one is AWS Cloud Practitioner (CLF-C02), in Portuguese, with step-by-step lessons for beginners. When it launches, the link will show up here.",
+            "video_soon": "Yes, they are coming soon, with step-by-step lessons. As soon as they are available, the link will show up here.",
             "video_live": "Yes. The first one is AWS Cloud Practitioner (CLF-C02), in Portuguese, with step-by-step lessons for beginners. The link is in the Video courses section at the top of the page.",
             "faq": [
                 ("Are the practice exams available in Portuguese?", "{lang_answer}"),
@@ -817,7 +818,7 @@ PLAY_ICON = '<circle cx="12" cy="12" r="9"/><path d="M10.2 8.6v6.8l5.6-3.4z"/>'
 
 
 def videos_html(lang, p):
-    """Seção 'Cursos em vídeo': em breve (link do simulado do mesmo exame) ou publicado (link do curso)."""
+    """Seção 'Cursos em vídeo': em breve (genérica, sem citar o curso) ou publicado (curso, aula de amostra e link)."""
     h = TEXT[lang]["home"]
     c = next(x for x in COURSES if x["id"] == VIDEO["course"])
     live = VIDEO["status"] == "live" and VIDEO["url"]
@@ -828,7 +829,7 @@ def videos_html(lang, p):
         links = f'<li><a class="cta" href="{e(VIDEO["url"])}" target="_blank" rel="noopener">{e(h["vid_btn_live"])} {ARROW_OUT}</a></li>' + exam
     else:
         tag = h["vid_soon"]
-        links = exam + f'<li><a class="pill-link" href="{PROFILE["linkedin"]}" target="_blank" rel="noopener">{svg(LINK_ICONS["linkedin"])}{e(h["vid_follow"])}</a></li>'
+        links = f'<li><a class="pill-link" href="{PROFILE["linkedin"]}" target="_blank" rel="noopener">{svg(LINK_ICONS["linkedin"])}{e(h["vid_follow"])}</a></li>'
     fact_icons = (ICONS[2], ICONS[0], ICONS[3])   # relógio, check, grade
     facts = ('<ul class="vid-facts">' + "".join(f'<li>{svg(fact_icons[i % 3])}{e(t)}</li>' for i, t in enumerate(h["vid_facts"])) + '</ul>') if live else ""
     les = VIDEO.get("lesson") if live else None
@@ -846,7 +847,6 @@ def videos_html(lang, p):
       </figure>'''
     else:
         media = f'''<div class="vid-media" aria-hidden="true">
-        <img class="vid-badge" src="{p}img/badge-{c["id"]}.webp?v={VERSION}" width="240" height="240" alt="" loading="lazy">
         <span class="vid-play"></span><span class="vid-bar"><i></i></span><span class="vid-time">05:12</span>
       </div>'''
     return f'''
